@@ -264,6 +264,7 @@
     dialog.addEventListener('close',notify);
   });
   const titles={
+    graph:labelFor('Git history and diff','История Git и изменения','Git istorija i izmene'),
     sprint:labelFor('Sprint','Спринт','Sprint'), workspace:labelFor('Workspace','Рабочее пространство','Radni prostor'), cli:labelFor('CLI sessions','CLI-сессии','CLI sesije'),
     progress:'Supervisor', review:labelFor('Review request','Запрос ревью','Zahtev za pregled'), studio:labelFor('Orbit workspace','Проект Orbit','Projekat Orbit'),
     files:labelFor('File browser','Файлы','Fajlovi'), editor:labelFor('Text editor','Редактор','Uređivač teksta'), notebook:labelFor('Project notes','Заметки проекта','Beleške projekta')

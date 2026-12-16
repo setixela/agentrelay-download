@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="v2/style.css?v=10">
   <link rel="preload" as="image" href="v2/media/poster.webp?v=7">
   <script defer src="v2/motion.js"></script>
-  <script defer src="v2/site.js?v=10"></script>
-  <link rel="stylesheet" href="v2/explore.css?v=2">
+  <script defer src="v2/site.js?v=11"></script>
+  <link rel="stylesheet" href="v2/explore.css?v=3">
   <script defer src="v2/explore.js"></script>
   <script defer src="v2/languages.js"></script>
 </head>
@@ -43,6 +43,7 @@
     <nav id="links" aria-label="Main">
       <a href="#sessions">Terminals</a>
       <a href="#supervisor">Supervisor</a>
+      <a href="#git">Git</a>
       <a href="#workspaces">Workspaces</a>
       <a href="#connect">Integrations</a>
       <a href="#tools">Tools</a>
@@ -133,6 +134,21 @@
       </figcaption>
     </figure>
   </section>
+  <section class="git-client" id="git" aria-labelledby="git-title">
+    <div class="wrap">
+      <div class="git-copy">
+        <div class="eyebrow">Built-in Git client</div>
+        <h2 id="git-title">Follow the branches.<br><span>Pick the lines.</span></h2>
+        <p>Trace a branch through the commit graph. Open a commit to see its diff, then stage individual lines from your own changes and commit them right here.</p>
+        <p>Switch branches, resolve conflicts and give parallel sessions separate Git worktrees.</p>
+        <a class="discover" href="features.html#git-history-changes">Explore Git features <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="git-screen" data-still="graph" aria-label="Enlarge the Git graph and diff">
+        <img src="v2/media/graph.webp" width="2080" height="1864" loading="lazy" alt="Orbit Git history with the search branch and the selected commit’s changes in search.ts.">
+        <span><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+    </div>
+  </section>
   <section id="workspaces" class="spaces wrap" data-picker>
     <div>
       <div class="eyebrow">Workspaces</div>
@@ -148,9 +164,9 @@
   <section class="connections" id="connect" data-picker>
     <div class="wrap">
       <div class="eyebrow">Integrations</div>
-      <h2>From ticket <span>to pull request.</span></h2>
-      <p>Choose Jira Cloud or Notion for each workspace. Follow the changes in Git and hand a verified pull request to your team.</p>
-      <div class="providers" role="group" aria-label="Integrations"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button><button aria-pressed="false" aria-controls="source-2">Git + GitHub</button></div>
+      <h2>Your tickets. <span>Next to your code.</span></h2>
+      <p>Choose Jira Cloud or Notion for each workspace. Pin a board to the workspace or let it follow the active project folder.</p>
+      <div class="providers" role="group" aria-label="Integrations"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button></div>
       <div data-views>
     <div id="source-0" class="source">
       <div class="art"><img class="wide-shot" loading="lazy" src="v2/media/editor.webp" alt="search.ts"><img class="issues" src="v2/media/sprint-issues.webp" loading="lazy" alt="ORB-104 · Index track titles"></div>
@@ -165,11 +181,7 @@
       <div class="source-copy"><h3>A board that follows your project.</h3><p>Connect a database and choose the property that defines your columns. Create a page for a search bug, edit the description and update its status without leaving the project.</p>
         <a class="discover" href="features.html#notion">Explore Notion <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div id="source-2" class="source" hidden>
-      <div class="art"><img class="graph" loading="lazy" src="v2/media/graph.webp" alt="Orbit · Git · search"><div class="pull" lang="en"><b>⑂ &nbsp; #42 &nbsp; Library search</b><p>search &nbsp; → &nbsp; main</p><span>✓ &nbsp; Tests passed</span></div></div>
-      <div class="source-copy"><h3>Review the exact commit.</h3><p>Inspect the commit graph and stage just the lines you want. With GitHub CLI and an approved plan, Supervisor can wait for a CI check and mark a verified draft ready for review.</p>
-        <a class="discover" href="features.html#github">Explore Git + GitHub <span aria-hidden="true">↗</span></a></div>
-    </div></div>
+      </div>
     </div>
   </section>
   <section id="tools" class="tools" aria-labelledby="tools-title">

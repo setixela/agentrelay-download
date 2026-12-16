@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="../v2/style.css?v=10">
   <link rel="preload" as="image" href="../v2/media/poster.webp?v=7">
   <script defer src="../v2/motion.js"></script>
-  <script defer src="../v2/site.js?v=10"></script>
-  <link rel="stylesheet" href="../v2/explore.css?v=2">
+  <script defer src="../v2/site.js?v=11"></script>
+  <link rel="stylesheet" href="../v2/explore.css?v=3">
   <script defer src="../v2/explore.js"></script>
   <script defer src="../v2/languages.js"></script>
 </head>
@@ -45,6 +45,7 @@
     <nav id="links" aria-label="Навигация">
       <a href="#sessions">Терминалы</a>
       <a href="#supervisor">Supervisor</a>
+      <a href="#git">Git</a>
       <a href="#workspaces">Проекты</a>
       <a href="#connect">Интеграции</a>
       <a href="#tools">Инструменты</a>
@@ -135,6 +136,21 @@
       </figcaption>
     </figure>
   </section>
+  <section class="git-client" id="git" aria-labelledby="git-title">
+    <div class="wrap">
+      <div class="git-copy">
+        <div class="eyebrow">Встроенный Git-клиент</div>
+        <h2 id="git-title">От ветки<br><span>до строки.</span></h2>
+        <p>Проследите историю ветки на графе коммитов. Откройте коммит, чтобы увидеть изменения. В своих правках выберите нужные строки и соберите из них новый коммит.</p>
+        <p>Переключайте ветки, разрешайте конфликты и создавайте отдельные рабочие деревья Git для параллельных сессий.</p>
+        <a class="discover" href="features.html#git-history-changes">Возможности Git <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="git-screen" data-still="graph" aria-label="Увеличить граф Git и изменения">
+        <img src="../v2/media/graph.webp" width="2080" height="1864" loading="lazy" alt="История Git проекта Orbit, ветка search и изменения выбранного коммита в search.ts.">
+        <span><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+    </div>
+  </section>
   <section id="workspaces" class="spaces wrap" data-picker>
     <div>
       <div class="eyebrow">Рабочие пространства</div>
@@ -150,9 +166,9 @@
   <section class="connections" id="connect" data-picker>
     <div class="wrap">
       <div class="eyebrow">Интеграции</div>
-      <h2>От задачи <span>до пул-реквеста.</span></h2>
-      <p>Выберите Jira Cloud или Notion для рабочего пространства. Следите за изменениями в Git и передайте проверенный пул-реквест команде.</p>
-      <div class="providers" role="group" aria-label="Интеграции"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button><button aria-pressed="false" aria-controls="source-2">Git + GitHub</button></div>
+      <h2>Задачи <span>рядом с кодом.</span></h2>
+      <p>Выберите Jira Cloud или Notion для каждого рабочего пространства. Закрепите доску за пространством или привяжите её к папке проекта.</p>
+      <div class="providers" role="group" aria-label="Интеграции"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button></div>
       <div data-views>
     <div id="source-0" class="source">
       <div class="art"><img class="wide-shot" loading="lazy" src="../v2/media/editor.webp" alt="search.ts"><img class="issues" src="../v2/media/sprint-issues.webp" loading="lazy" alt="ORB-104 · Index track titles"></div>
@@ -167,11 +183,7 @@
       <div class="source-copy"><h3>Доска вашего проекта.</h3><p>Подключите базу и выберите свойство для группировки карточек. Создайте страницу с ошибкой поиска, отредактируйте описание и смените статус прямо в проекте.</p>
         <a class="discover" href="features.html#notion">Возможности Notion <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div id="source-2" class="source" hidden>
-      <div class="art"><img class="graph" loading="lazy" src="../v2/media/graph.webp" alt="Orbit · Git · search"><div class="pull" lang="en"><b>⑂ &nbsp; #42 &nbsp; Library search</b><p>search &nbsp; → &nbsp; main</p><span>✓ &nbsp; Tests passed</span></div></div>
-      <div class="source-copy"><h3>Ревью конкретного коммита.</h3><p>Изучите граф коммитов и выберите строки для индекса. С GitHub CLI и одобренным планом Supervisor может дождаться проверки CI и перевести проверенный черновик в статус готовности к ревью.</p>
-        <a class="discover" href="features.html#github">Возможности Git и GitHub <span aria-hidden="true">↗</span></a></div>
-    </div></div>
+      </div>
     </div>
   </section>
   <section id="tools" class="tools" aria-labelledby="tools-title">

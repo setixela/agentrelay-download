@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="../v2/style.css?v=10">
   <link rel="preload" as="image" href="../v2/media/poster.webp?v=7">
   <script defer src="../v2/motion.js"></script>
-  <script defer src="../v2/site.js?v=10"></script>
-  <link rel="stylesheet" href="../v2/explore.css?v=2">
+  <script defer src="../v2/site.js?v=11"></script>
+  <link rel="stylesheet" href="../v2/explore.css?v=3">
   <script defer src="../v2/explore.js"></script>
   <script defer src="../v2/languages.js"></script>
 </head>
@@ -45,6 +45,7 @@
     <nav id="links" aria-label="Navigacija">
       <a href="#sessions">Terminali</a>
       <a href="#supervisor">Supervisor</a>
+      <a href="#git">Git</a>
       <a href="#workspaces">Projekti</a>
       <a href="#connect">Integracije</a>
       <a href="#tools">Alati</a>
@@ -135,6 +136,21 @@
       </figcaption>
     </figure>
   </section>
+  <section class="git-client" id="git" aria-labelledby="git-title">
+    <div class="wrap">
+      <div class="git-copy">
+        <div class="eyebrow">Ugrađeni Git klijent</div>
+        <h2 id="git-title">Od grane<br><span>do linije koda.</span></h2>
+        <p>Pratite istoriju grane na grafu commitova. Otvorite commit da vidite izmene. Zatim izaberite pojedinačne redove svojih izmena i napravite novi commit.</p>
+        <p>Menjajte grane, rešavajte konflikte i otvorite zasebna Git radna stabla za paralelne sesije.</p>
+        <a class="discover" href="features.html#git-history-changes">Git funkcije <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="git-screen" data-still="graph" aria-label="Uvećaj Git graf i izmene">
+        <img src="../v2/media/graph.webp" width="2080" height="1864" loading="lazy" alt="Git istorija projekta Orbit, grana search i izmene izabranog commita u fajlu search.ts.">
+        <span><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+    </div>
+  </section>
   <section id="workspaces" class="spaces wrap" data-picker>
     <div>
       <div class="eyebrow">Radni prostori</div>
@@ -150,9 +166,9 @@
   <section class="connections" id="connect" data-picker>
     <div class="wrap">
       <div class="eyebrow">Integracije</div>
-      <h2>Od zadatka <span>do pull requesta.</span></h2>
-      <p>Za svaki radni prostor izaberite Jira Cloud ili Notion. Pratite izmene u Gitu i predajte proveren pull request timu.</p>
-      <div class="providers" role="group" aria-label="Integracije"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button><button aria-pressed="false" aria-controls="source-2">Git + GitHub</button></div>
+      <h2>Zadaci <span>uz vaš kod.</span></h2>
+      <p>Izaberite Jira Cloud ili Notion za svaki radni prostor. Vežite tablu za radni prostor ili za fasciklu aktivnog projekta.</p>
+      <div class="providers" role="group" aria-label="Integracije"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button></div>
       <div data-views>
     <div id="source-0" class="source">
       <div class="art"><img class="wide-shot" loading="lazy" src="../v2/media/editor.webp" alt="search.ts"><img class="issues" src="../v2/media/sprint-issues.webp" loading="lazy" alt="ORB-104 · Index track titles"></div>
@@ -167,11 +183,7 @@
       <div class="source-copy"><h3>Tabla za vaš projekat.</h3><p>Povežite bazu i izaberite svojstvo za grupisanje kartica. Napravite stranicu za grešku u pretrazi, izmenite opis i promenite status u okviru projekta.</p>
         <a class="discover" href="features.html#notion">Istražite Notion <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div id="source-2" class="source" hidden>
-      <div class="art"><img class="graph" loading="lazy" src="../v2/media/graph.webp" alt="Orbit · Git · search"><div class="pull" lang="en"><b>⑂ &nbsp; #42 &nbsp; Library search</b><p>search &nbsp; → &nbsp; main</p><span>✓ &nbsp; Tests passed</span></div></div>
-      <div class="source-copy"><h3>Pregled tačnog commita.</h3><p>Pregledajte graf commitova i odaberite redove za sledeći commit. Uz GitHub CLI i odobren plan, Supervisor može da sačeka CI proveru i označi proveren nacrt kao spreman za pregled.</p>
-        <a class="discover" href="features.html#github">Istražite Git + GitHub <span aria-hidden="true">↗</span></a></div>
-    </div></div>
+      </div>
     </div>
   </section>
   <section id="tools" class="tools" aria-labelledby="tools-title">

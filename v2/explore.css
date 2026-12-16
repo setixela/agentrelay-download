@@ -49,12 +49,11 @@
 .providers button:hover,.providers [aria-pressed=true] {color:var(--ink);border-color:var(--blue)}
 .source {text-align:left;grid-template-columns:54% 38%;gap:8%;margin-top:68px;animation:reveal-tool .55s ease both}
 .source-copy h3 {margin:0;font:385 clamp(28px,2.9vw,42px)/1.15 var(--display);text-wrap:balance}
-.source-copy small {display:block;margin-bottom:16px;color:#bfafff}
 .art {position:relative;aspect-ratio:1.45;isolation:isolate;container-type:inline-size}
 .art>* {position:absolute;box-shadow:0 20px 46px #0009;outline:1px solid #ffffff28;border-radius:2%}
 .wide-shot {width:87%;top:7%;right:0;filter:brightness(.77);transform:perspective(1000px) rotateY(-8deg)}
 .issues {left:0;top:0;height:99%;width:37%;object-fit:cover;object-position:top;mask-image:linear-gradient(#000 85%,transparent)}
-.notion,.pull {font:400 2.25cqw/1.45 Geologica,sans-serif;background:#1b202b;color:#dce4f4;padding:3.6%;width:52%;left:1%;top:10%;border-radius:2cqw}
+.notion {font:400 2.25cqw/1.45 Geologica,sans-serif;background:#1b202b;color:#dce4f4;padding:3.6%;width:52%;left:1%;top:10%;border-radius:2cqw}
 .notion div {color:#9ebaf0;margin-bottom:2cqw}
 .notion div span {float:right}
 .notion strong {font-size:3.1cqw}
@@ -63,9 +62,6 @@
 .notion dd {margin:0;color:#b9caff}
 .notion em {font-style:normal;color:#8ebaff}
 .art p {font-size:2.25cqw;margin:1cqw 0 2cqw;line-height:1.5}
-.graph {top:0;left:3%;width:88%;height:96%;object-fit:cover;object-position:top}
-.pull {top:auto;bottom:1%;left:auto;right:0;width:42%}
-.pull span {color:#8de7c5}
 .more {align-items:start;grid-template-columns:37% 56%;gap:7%;padding-block:8vw}
 .more .button {margin-top:32px}
 .more>div+div a {display:grid;grid-template-columns:34% 1fr auto;gap:5%;padding:20px 0;border-top:1px solid var(--hair);align-items:baseline}
@@ -116,3 +112,27 @@ body {overflow-x:clip}
 @media(max-width:820px){
   .connections .source[hidden]{display:flex!important}
 }
+
+.git-client {
+  padding-block:clamp(68px,8vw,140px);
+  background:radial-gradient(ellipse at 72% 50%,#15384288,transparent 56%);
+}
+.git-client .wrap {display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center}
+.git-client h2 {font-size:clamp(32px,3.9vw,56px)}
+.git-client :is(.eyebrow,h2 span,.discover) {color:#93e1cd}
+.git-copy p {max-width:41ch;margin-top:20px;color:var(--mist);font-weight:300;line-height:1.65;font-size:clamp(16px,1.24vw,18px)}
+.git-screen {position:relative;cursor:zoom-in;transform:perspective(1300px) rotateY(-7deg) rotateX(3deg);transition:transform .55s ease}
+.git-screen:is(:hover,:focus-visible) {transform:none}
+.git-screen img {width:100%;border-radius:2%;outline:1px solid #ffffff28;box-shadow:0 24px 60px #0009}
+.git-screen span {display:grid;place-items:center;position:absolute;bottom:14px;right:14px;background:#101724db;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff38}
+@media(min-width:821px) {
+  .nav nav {position:static;transform:none;gap:clamp(12px,1.22vw,22px)}
+}
+@media(min-width:821px) and (max-width:1350px){.nav .nav-cta{display:none}}
+@media(max-width:820px){
+  .git-client .wrap {grid-template-columns:100%;gap:32px}
+  .git-client h2 {font-size:min(9.6vw,47px)}
+  .git-copy p {max-width:unset}
+  .git-screen {transform:none}
+}
+@media(prefers-reduced-motion:reduce){.git-screen{transition:none;transform:none}}
