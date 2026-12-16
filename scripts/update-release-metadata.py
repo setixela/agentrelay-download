@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the shipped app version and GitHub publication time to both pages."""
+"""Write the shipped app version and GitHub publication time to all pages."""
 
 import argparse
 import html
@@ -39,7 +39,7 @@ def main() -> None:
     clock = f"{local:%H:%M:%S} {local:%Z}"
 
     pages = {
-        ROOT / "index.html": (
+        ROOT / "ru/index.html": (
             f"Версия {version} · сборка {build} · опубликовано "
             f"<time datetime=\"{timestamp}\">"
             f"{local.day} {MONTHS_RU[local.month - 1]} {local.year}, {clock}</time>"
@@ -50,6 +50,9 @@ def main() -> None:
             f"{local.day} {MONTHS_EN[local.month - 1]} {local.year}, {clock}</time>"
         ),
     }
+    pages[ROOT / "index.html"] = pages[ROOT / "en/index.html"]
+    month = "januar februar mart april maj jun jul avgust septembar oktobar novembar decembar".split()[local.month - 1]
+    pages[ROOT / "sr/index.html"] = f'Verzija {version} · izdanje {build} · objavljeno <time datetime="{timestamp}">{local.day}. {month} {local.year}. u {clock}</time>'
     for path, message in pages.items():
         source = path.read_text()
         replacement = (
@@ -62,7 +65,7 @@ def main() -> None:
             raise ValueError(f"Expected one release metadata block in {path}, got {count}")
         path.write_text(updated)
 
-    print(f"Updated RU and EN pages: version {version}, build {build}, {timestamp}")
+    print(f"Updated EN, RU and SR pages: version {version}, build {build}, {timestamp}")
 
 
 if __name__ == "__main__":

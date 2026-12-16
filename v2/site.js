@@ -26,7 +26,7 @@
   function setMotion(disabled){
     document.documentElement.toggleAttribute('data-still',disabled);
     motion.setAttribute('aria-pressed',String(disabled));
-    motion.textContent=disabled?(document.documentElement.lang==='ru'?'Включить движение':'Motion reduced'):(document.documentElement.lang==='ru'?'Уменьшить движение':'Reduce motion');
+    motion.textContent=disabled?(document.documentElement.lang==='ru'?'Включить движение':document.documentElement.lang.startsWith('sr')?'Uključi animacije':'Motion reduced'):(document.documentElement.lang==='ru'?'Уменьшить движение':document.documentElement.lang.startsWith('sr')?'Smanji animacije':'Reduce motion');
     motion.disabled=reduced.matches;
     notify();
   }
@@ -61,10 +61,10 @@
   }
   function updatePlayer(){
     const playing=!video.paused && failure.hidden;
-    icon(play,playing?'pause':'play',playing?(document.documentElement.lang==='ru'?'Пауза':'Pause film'):(document.documentElement.lang==='ru'?'Смотреть':'Play film'));
-    icon(speaker,video.muted?'muted':'volume',video.muted?(document.documentElement.lang==='ru'?'Включить звук':'Turn sound on'):(document.documentElement.lang==='ru'?'Без звука':'Mute sound'));
+    icon(play,playing?'pause':'play',playing?(document.documentElement.lang==='ru'?'Пауза':document.documentElement.lang.startsWith('sr')?'Pauziraj':'Pause film'):(document.documentElement.lang==='ru'?'Смотреть':document.documentElement.lang.startsWith('sr')?'Pusti video':'Play film'));
+    icon(speaker,video.muted?'muted':'volume',video.muted?(document.documentElement.lang==='ru'?'Включить звук':document.documentElement.lang.startsWith('sr')?'Uključi zvuk':'Turn sound on'):(document.documentElement.lang==='ru'?'Без звука':document.documentElement.lang.startsWith('sr')?'Isključi zvuk':'Mute sound'));
     sound.classList.toggle('live',!video.muted && playing);
-    sound.lastElementChild.textContent=video.muted?(document.documentElement.lang==='ru'?'Со звуком':'Play with sound'):(document.documentElement.lang==='ru'?'Без звука':'Mute sound');
+    sound.lastElementChild.textContent=video.muted?(document.documentElement.lang==='ru'?'Со звуком':document.documentElement.lang.startsWith('sr')?'Pusti sa zvukom':'Play with sound'):(document.documentElement.lang==='ru'?'Без звука':document.documentElement.lang.startsWith('sr')?'Isključi zvuk':'Mute sound');
     player.classList.toggle('playing',playing);
   }
   function advance(){
@@ -261,9 +261,9 @@
     dialog.addEventListener('close',notify);
   });
   const titles={
-    sprint:(document.documentElement.lang==='ru'?'Спринт':'Sprint'), workspace:(document.documentElement.lang==='ru'?'Рабочее пространство':'Workspace'), cli:(document.documentElement.lang==='ru'?'CLI-сессии':'CLI sessions'),
-    progress:'Supervisor', review:(document.documentElement.lang==='ru'?'Запрос ревью':'Review request'), studio:(document.documentElement.lang==='ru'?'Проект Orbit':'Orbit workspace'),
-    files:(document.documentElement.lang==='ru'?'Файлы':'File browser'), editor:(document.documentElement.lang==='ru'?'Редактор':'Text editor'), notebook:(document.documentElement.lang==='ru'?'Заметки проекта':'Project notes')
+    sprint:(document.documentElement.lang==='ru'?'Спринт':document.documentElement.lang.startsWith('sr')?'Sprint':'Sprint'), workspace:(document.documentElement.lang==='ru'?'Рабочее пространство':document.documentElement.lang.startsWith('sr')?'Radni prostor':'Workspace'), cli:(document.documentElement.lang==='ru'?'CLI-сессии':document.documentElement.lang.startsWith('sr')?'CLI sesije':'CLI sessions'),
+    progress:'Supervisor', review:(document.documentElement.lang==='ru'?'Запрос ревью':document.documentElement.lang.startsWith('sr')?'Zahtev za pregled':'Review request'), studio:(document.documentElement.lang==='ru'?'Проект Orbit':document.documentElement.lang.startsWith('sr')?'Projekat Orbit':'Orbit workspace'),
+    files:(document.documentElement.lang==='ru'?'Файлы':document.documentElement.lang.startsWith('sr')?'Fajlovi':'File browser'), editor:(document.documentElement.lang==='ru'?'Редактор':document.documentElement.lang.startsWith('sr')?'Uređivač teksta':'Text editor'), notebook:(document.documentElement.lang==='ru'?'Заметки проекта':document.documentElement.lang.startsWith('sr')?'Beleške projekta':'Project notes')
   };
 
   const tabs=Array.from($$('.tool-tabs [role="tab"]'));
@@ -295,7 +295,7 @@
   function zoom(on,anchorX=.5,anchorY=.5){
     viewport.classList.toggle('zoom',on);
     $('#magnify').setAttribute('aria-pressed',String(on));
-    $('#magnify').textContent=on?(document.documentElement.lang==='ru'?'Вписать в окно':'Fit to window'):(document.documentElement.lang==='ru'?'В натуральную величину':'Actual size');
+    $('#magnify').textContent=on?(document.documentElement.lang==='ru'?'Вписать в окно':document.documentElement.lang.startsWith('sr')?'Uklopi u prozor':'Fit to window'):(document.documentElement.lang==='ru'?'В натуральную величину':document.documentElement.lang.startsWith('sr')?'Stvarna veličina':'Actual size');
     viewport.scrollTo(on?image.offsetWidth*anchorX-viewport.clientWidth/2:0,on?image.offsetHeight*anchorY-viewport.clientHeight/2:0);
   }
   $$('button[data-still]').forEach(button=>{

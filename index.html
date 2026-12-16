@@ -1,21 +1,22 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#060811">
-  <link rel="alternate" hreflang="ru" href="./">
-  <link rel="alternate" hreflang="en" href="en/">
-  <meta name="description" content="Терминалы, ИИ-агенты, Git, редактор кода и браузер в одном окне на Mac.">
-  <title>VibeVizor — рабочее пространство для ИИ-агентов на Mac</title>
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="ru" href="ru/">
+  <link rel="alternate" hreflang="sr" href="sr/">
+  <meta name="description" content="Manage coding agents in a native Mac workspace. Run CLI sessions side by side, coordinate parallel tasks and preview changes in the built-in browser.">
+  <title>VibeVizor — A Mac workspace for coding agents</title>
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
   <link rel="preload" as="font" href="v2/fonts/quicksand-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/geologica-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="v2/style.css?v=7">
+  <link rel="stylesheet" href="v2/style.css?v=9">
   <link rel="preload" as="image" href="v2/media/poster.webp?v=7">
   <script defer src="v2/motion.js"></script>
-  <script defer src="v2/site.js?v=8"></script>
+  <script defer src="v2/site.js?v=9"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -32,20 +33,19 @@
   <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
   <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
 </svg>
-<a href="#main" class="skip">К содержимому</a>
+<a href="#main" class="skip">Skip to content</a>
 <header>
   <div class="nav wrap">
     <a class="brand" aria-label="VibeVizor home" href="#top"><img src="v2/media/mark.svg?v=2" alt=""><img src="v2/media/wordmark.svg" alt=""></a>
     <nav id="links" aria-label="Main">
-      <a href="#film">Видео</a>
-      <a href="#sessions">Терминалы</a>
+      <a href="#film">Film</a>
+      <a href="#sessions">Terminals</a>
       <a href="#supervisor">Supervisor</a>
-      <a href="#tools">Инструменты</a>
+      <a href="#tools">Tools</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="actions">
-      <a href="en/" lang="en">EN</a>
-      <a class="nav-cta" href="#download-app"><svg class="ico"><use href="#apple"/></svg>Скачать</a>
+      <div class="langs"><a lang="en" href="./" aria-current="page">EN</a><a lang="ru" href="ru/">RU</a><a lang="sr" href="sr/">SR</a></div><a class="nav-cta" href="#download-app"><svg class="ico"><use href="#apple"/></svg>Download</a>
       <button class="icon-btn menu-toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="ico"><use href="#menu"/></svg></button>
     </div>
   </div>
@@ -54,11 +54,11 @@
   <section class="hero" aria-labelledby="intro">
     <div class="sky" aria-hidden="true"><canvas id="aurora"></canvas></div>
     <div class="intro">
-      <h1 id="intro">Много агентов. <span>Один Mac.</span></h1>
-      <p>Запускайте CLI-сессии рядом. <span>Поставьте агентам цель и следите за результатом.</span></p>
+      <h1 id="intro">Many agents. <span>One Mac.</span></h1>
+      <p>Run CLI sessions side by side. <span>Give agents a goal and see what they build.</span></p>
       <div class="soundline">
-        <button class="sound" id="sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Со звуком</span></button>
-        <a class="spec" href="#download-app">Бесплатно для Apple silicon <svg class="ico"><use href="#diagonal"/></svg></a>
+        <button class="sound" id="sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Play with sound</span></button>
+        <a class="spec" href="#download-app">Free for Apple silicon <svg class="ico"><use href="#diagonal"/></svg></a>
       </div>
     </div>
     <div class="film-scroll">
@@ -67,9 +67,9 @@
           <div class="picture" id="cinema">
             <video id="movie" playsinline muted autoplay loop preload="metadata" poster="v2/media/poster.webp?v=7" width="1920" height="1080" aria-label="Manage CLI sessions, follow tasks in Supervisor and preview changes in the browser" controls>
               <source src="v2/media/vibevizor.mp4?v=8" type="video/mp4">
-              <track kind="chapters" src="v2/media/chapters.vtt?v=7" srclang="ru" label="English">
+              <track kind="chapters" src="v2/media/chapters.vtt?v=7" srclang="en" label="English">
             </video>
-            <p class="media-error" role="status" hidden>Видео остановлено. Нажмите кнопку воспроизведения.</p>
+            <p class="media-error" role="status" hidden>Playback stopped. Press Play to retry.</p>
             <div class="playbar">
               <button class="icon-btn" id="play-film" aria-label="Play film"><svg class="ico"><use href="#play"/></svg></button>
               <output id="film-time" for="seek">0:00</output>
@@ -82,19 +82,19 @@
           </div>
         </div>
         <div class="scenes" role="group" aria-label="Jump to a scene">
-          <button data-time="0"><span>00:00</span>Терминалы</button>
+          <button data-time="0"><span>00:00</span>Terminals</button>
           <button data-time="8"><span>00:08</span>Supervisor + Git</button>
-          <button data-time="18"><span>00:18</span>Инструменты</button>
+          <button data-time="18"><span>00:18</span>Tools</button>
         </div>
       </figure>
     </div>
   </section>
   <section class="story" id="sessions">
     <div class="story-copy wrap">
-      <div class="eyebrow"><svg class="ico"><use href="#terminal"/></svg> CLI-сессии</div>
-      <h2>Терминалы.<br><span>На одном холсте.</span></h2>
-      <p>Запустите Codex и Claude Code рядом. Отправляйте один запрос обоим и следите за их работой, кодом и результатами тестов.</p>
-      <button class="jump" data-time="0"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:00</button>
+      <div class="eyebrow"><svg class="ico"><use href="#terminal"/></svg> CLI sessions</div>
+      <h2>Your terminals.<br><span>One canvas.</span></h2>
+      <p>Run Codex and Claude Code side by side. Send one prompt to both, check their activity, and keep the code and test output in view.</p>
+      <button class="jump" data-time="0"><svg class="ico"><use href="#play"/></svg>Watch from 0:00</button>
     </div>
     <figure class="stack">
       <button class="plane back" data-still="cli" aria-label="Enlarge CLI sessions"><img src="v2/media/cli.webp?v=8" loading="lazy" width="2880" height="1800" alt="Two live terminal views above a TypeScript editor and shell."></button>
@@ -104,15 +104,15 @@
           <video data-preview="v2/media/sessions-preview.mp4?v=8" muted loop playsinline preload="none" aria-hidden="true"></video>
         </button>
       </div>
-      <figcaption><button data-still="workspace">Открыть рабочее пространство <svg class="ico"><use href="#expand"/></svg></button></figcaption>
+      <figcaption><button data-still="workspace">View workspace <svg class="ico"><use href="#expand"/></svg></button></figcaption>
     </figure>
   </section>
   <section class="story flipped" id="supervisor">
     <div class="story-copy wrap">
-      <div class="eyebrow"><img src="v2/media/mark.svg?v=2" alt=""> Supervisor <small>Эксперимент</small></div>
-      <h2>Задайте цель.<br><span>Следите за ходом.</span></h2>
-      <p>Опишите задачу VibeVizor. Следите за параллельной работой и ветками Git. Выбирайте, когда запросить независимое ревью.</p>
-      <button class="jump" data-time="8"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:08</button>
+      <div class="eyebrow"><img src="v2/media/mark.svg?v=2" alt=""> Supervisor <small>Experimental</small></div>
+      <h2>Set the goal.<br><span>Follow the work.</span></h2>
+      <p>Give VibeVizor a brief. Follow parallel tasks, inspect the Git graph and decide when to request an independent review.</p>
+      <button class="jump" data-time="8"><svg class="ico"><use href="#play"/></svg>Watch from 0:08</button>
     </div>
     <figure class="stack">
       <button class="plane back" data-still="review" aria-label="Enlarge review request"><img src="v2/media/review.webp?v=8" loading="lazy" width="2880" height="1800" alt="Supervisor requesting approval for a review."></button>
@@ -123,62 +123,62 @@
         </button>
       </div>
       <figcaption>
-        <button data-still="progress">Два агента <svg class="ico"><use href="#expand"/></svg></button><i></i>
-        <button data-still="sprint">Четыре агента <svg class="ico"><use href="#expand"/></svg></button><i></i>
-        <button data-still="review">Ревью <svg class="ico"><use href="#expand"/></svg></button>
+        <button data-still="progress">Two workers <svg class="ico"><use href="#expand"/></svg></button><i></i>
+        <button data-still="sprint">Four workers <svg class="ico"><use href="#expand"/></svg></button><i></i>
+        <button data-still="review">Review <svg class="ico"><use href="#expand"/></svg></button>
       </figcaption>
     </figure>
   </section>
   <section id="tools" class="tools" aria-labelledby="tools-title">
     <div class="wrap">
-      <div class="eyebrow"><svg class="ico"><use href="#panes"/></svg> Инструменты</div>
-      <h2 id="tools-title">От файла <span>до браузера.</span></h2>
-      <button class="jump" data-time="18"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:18</button>
+      <div class="eyebrow"><svg class="ico"><use href="#panes"/></svg> Workspace tools</div>
+      <h2 id="tools-title">From file <span>to browser.</span></h2>
+      <button class="jump" data-time="18"><svg class="ico"><use href="#play"/></svg>Watch from 0:18</button>
       <div role="tablist" aria-label="Explore the workspace" class="tool-tabs">
-        <button role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="true" tabindex="0">Обзор</button>
-        <button role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1">Файлы</button>
-        <button role="tab" id="tab-lookup" aria-controls="panel-lookup" aria-selected="false" tabindex="-1">Быстрый поиск</button>
-        <button role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="false" tabindex="-1">Редактор</button>
-        <button role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false" tabindex="-1">Браузер</button>
-        <button role="tab" id="tab-notebook" aria-controls="panel-notebook" aria-selected="false" tabindex="-1">Заметки</button>
+        <button role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="true" tabindex="0">Overview</button>
+        <button role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1">Files</button>
+        <button role="tab" id="tab-lookup" aria-controls="panel-lookup" aria-selected="false" tabindex="-1">Quick Open</button>
+        <button role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="false" tabindex="-1">Editor</button>
+        <button role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false" tabindex="-1">Browser</button>
+        <button role="tab" id="tab-notebook" aria-controls="panel-notebook" aria-selected="false" tabindex="-1">Notes</button>
       </div>
       <div role="tabpanel" id="panel-studio" aria-labelledby="tab-studio">
-        <p>Дерево проекта, код, тесты и браузер в одном окне.</p>
+        <p>See the project tree, source, tests and browser preview together.</p>
         <button class="tool-screen" data-still="studio" aria-label="Enlarge overview screenshot">
           <img src="v2/media/studio.webp" loading="lazy" width="2880" height="1800" alt="Orbit with a file tree, two TypeScript editors and the player open in the built-in browser.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden>
-        <p>Просматривайте файлы и обложки прямо в дереве проекта.</p>
+        <p>Browse the project and preview artwork before opening a file.</p>
         <button class="tool-screen" data-still="files" aria-label="Enlarge files screenshot">
           <img src="v2/media/files.webp" loading="lazy" width="2880" height="1800" alt="The file browser with rain.png selected and its cover art in the preview pane.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-lookup" aria-labelledby="tab-lookup" hidden>
-        <p>Введите часть имени или пути, чтобы перейти к коду или тестам.</p>
+        <p>Type part of a filename or path to jump straight to the source or its tests.</p>
         <button class="tool-screen" data-still="lookup" aria-label="Enlarge quick open screenshot">
           <img src="v2/media/lookup.webp" loading="lazy" width="2880" height="1800" alt="Quick Open finds src/search.ts and tests/search.test.ts for the query “search”.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-editor" aria-labelledby="tab-editor" hidden>
-        <p>Редактируйте функцию поиска рядом с её тестами.</p>
+        <p>Edit the search function beside the tests that check it.</p>
         <button class="tool-screen" data-still="editor" aria-label="Enlarge editor screenshot">
           <img src="v2/media/editor.webp" loading="lazy" width="2880" height="1800" alt="Two native text editors show the search function and tests for a title, an artist and a blank query.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-browser" aria-labelledby="tab-browser" hidden>
-        <p>Откройте локальную страницу рядом с кодом. Здесь поиск по Nova находит трек Rain.</p>
+        <p>Try a local page beside your code. Here, a search for Nova brings up Rain.</p>
         <button class="tool-screen" data-still="browser" aria-label="Enlarge browser screenshot">
           <img src="v2/media/browser.webp" loading="lazy" width="2880" height="1800" alt="A local Orbit page in the built-in browser shows the track Rain by Nova next to search.ts.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-notebook" aria-labelledby="tab-notebook" hidden>
-        <p>Храните список задач в проекте или переключайтесь на общие заметки и заметки рабочего пространства.</p>
+        <p>Keep a checklist with the project, or switch to workspace and global notes.</p>
         <button class="tool-screen" data-still="notebook" aria-label="Enlarge notes screenshot">
           <img src="v2/media/notebook.webp" loading="lazy" width="2880" height="1800" alt="The Project tab in Notes holds the search checklist and the next step for Orbit.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
@@ -187,34 +187,34 @@
     </div>
   </section>
   <section id="faq" class="faq wrap">
-    <h2>Частые вопросы.</h2>
+    <h2>Good to know.</h2>
     <div class="questions">
-      <details><summary>Каких агентов можно использовать?</summary><p>Есть настройки для Codex, Claude Code, GitHub Copilot CLI, Hermes и Pi. Можно добавить свой CLI или открыть оболочку. Установите каждый инструмент отдельно и войдите в учётную запись.</p></details>
-      <details><summary>Чем сессии отличаются от Supervisor?</summary><p>В терминале вы работаете с CLI напрямую. Экспериментальный Supervisor может разбить цель на задачи, назначить исполнителей и запросить независимое ревью. Доступные действия зависят от провайдера и разрешений.</p></details>
-      <details><summary>Что произойдёт при выходе?</summary><p>Сессии CLI во встроенном tmux могут продолжить работу и подключиться снова при запуске приложения. У обычных оболочек другой жизненный цикл. Программно управляемые агенты завершают работу, а их задачи приостанавливаются.</p></details>
-      <details><summary>VibeVizor бесплатен?</summary><p>Да. Подписки и использование сервисов ИИ оплачиваются отдельно. Нужен Mac с Apple silicon и macOS 14 или новее.</p></details>
+      <details><summary>Which agents can I use?</summary><p>VibeVizor has presets for Codex, Claude Code, GitHub Copilot CLI, Hermes, and Pi. You can also add a custom CLI or open a shell. Install and sign in to each tool separately.</p></details>
+      <details><summary>What’s the difference between sessions and Supervisor?</summary><p>In a terminal session, you prompt a CLI directly. The experimental Supervisor can break down a goal, assign work to agents and request independent review. The available roles and actions depend on your provider and permissions.</p></details>
+      <details><summary>What happens when I quit?</summary><p>CLI sessions running in the bundled tmux can keep working while the app is closed and reconnect when you reopen it. Plain shells and structured workers have different lifetimes. Quitting ends programmatic workers and pauses their tasks.</p></details>
+      <details><summary>Is VibeVizor free?</summary><p>Yes. Your AI provider’s subscription or usage charges still apply. Bring an Apple silicon Mac running macOS 14 or later.</p></details>
     </div>
   </section>
   <section class="outro" id="download-app">
     <img src="v2/media/app.png" width="124" height="124" loading="lazy" alt="">
-    <h2>Соберите агентов вместе.</h2>
-    <p>Распакуйте архив, перенесите VibeVizor в «Программы»,<br> затем выберите папку проекта и установленный CLI.</p>
-    <a class="button primary" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Скачать для Mac</a>
-    <p class="compat">Бесплатно <i></i> macOS 14+ <i></i> Apple silicon</p>
+    <h2>Bring your agents together.</h2>
+    <p>Unzip the download, move VibeVizor to Applications,<br> then pick a project folder and an installed CLI.</p>
+    <a class="button primary" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Download for Mac</a>
+    <p class="compat">Free <i></i> macOS 14+ <i></i> Apple silicon</p>
     <!-- RELEASE_META_START -->
-            <p class="build-meta">Версия 1.1.49 · сборка 74 · опубликовано <time datetime="2026-12-16T19:05:14+01:00">16 декабря 2026, 19:05:14 CET</time></p>
+            <p class="build-meta">Version 1.1.49 · build 74 · published <time datetime="2026-12-16T19:05:14+01:00">16 December 2026, 19:05:14 CET</time></p>
             <!-- RELEASE_META_END -->
   </section>
 </main>
 <footer class="wrap">
   <a class="brand" href="#top" aria-label="VibeVizor home"><img src="v2/media/mark.svg?v=2" alt=""><img src="v2/media/wordmark.svg" alt=""></a>
-  <a href="https://github.com/setixela/agentrelay-download/releases/latest">Что нового <svg class="ico"><use href="#diagonal"/></svg></a>
-  <a href="https://github.com/setixela/agentrelay-download/issues">Обратная связь <svg class="ico"><use href="#diagonal"/></svg></a>
-  <button id="motion" aria-pressed="false">Уменьшить движение</button>
+  <a href="https://github.com/setixela/agentrelay-download/releases/latest">Release notes <svg class="ico"><use href="#diagonal"/></svg></a>
+  <a href="https://github.com/setixela/agentrelay-download/issues">Feedback <svg class="ico"><use href="#diagonal"/></svg></a>
+  <button id="motion" aria-pressed="false">Reduce motion</button>
 </footer>
 <dialog id="lightbox" aria-labelledby="still-name">
   <div class="dialog-head"><strong id="still-name"></strong>
-    <button id="magnify" aria-pressed="false">В натуральную величину</button>
+    <button id="magnify" aria-pressed="false">Actual size</button>
     <a class="icon-btn" id="save-image" download aria-label="Save image" title="Save image"><svg class="ico"><use href="#download"/></svg></a>
     <button class="icon-btn dismiss" aria-label="Close screenshot"><svg class="ico"><use href="#close"/></svg></button>
   </div>

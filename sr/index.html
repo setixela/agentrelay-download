@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060811">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="ru" href="../ru/">
+  <link rel="alternate" hreflang="sr" href="../sr/">
+  <meta name="description" content="VibeVizor — radni prostor za AI agente na Mac računaru">
+  <title>VibeVizor — radni prostor za AI agente na Mac računaru</title>
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="preload" as="font" href="../v2/fonts/quicksand-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../fonts/geologica-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../v2/style.css?v=9">
+  <link rel="preload" as="image" href="../v2/media/poster.webp?v=7">
+  <script defer src="../v2/motion.js"></script>
+  <script defer src="../v2/site.js?v=9"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 1c.1 1.2-.5 2.6-1.2 3.5-.9 1-2.2 1.8-3.5 1.7-.1-1.3.5-2.6 1.3-3.5.8-.9 2.3-1.6 3.4-1.7Zm4.1 16.2c-.5 1.3-.8 1.9-1.5 3-1 1.5-2.3 3.3-3.9 3.3-1.4 0-1.8-.9-3.8-.9s-2.6.9-3.9.9c-1.6 0-2.8-1.6-3.8-3.1C1.5 16.2 1.2 11.3 3 8.7c1.1-1.6 2.8-2.6 4.6-2.6 1.6 0 3 .9 4.3.9s2.9-1.1 4.9-1.1c.7 0 3.1.2 4.7 2.5-4.1 2.3-3.4 7.4-.3 8.8Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.9c0-1 1-1.5 1.9-1l11.1 7.1a1.2 1.2 0 0 1 0 2L8.7 20.1c-.9.5-1.9 0-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="panes" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16m0-8h13"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+</svg>
+<a href="#main" class="skip">Pređi na sadržaj</a>
+<header>
+  <div class="nav wrap">
+    <a class="brand" aria-label="VibeVizor home" href="#top"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
+    <nav id="links" aria-label="Main">
+      <a href="#film">Video</a>
+      <a href="#sessions">Terminali</a>
+      <a href="#supervisor">Supervisor</a>
+      <a href="#tools">Alati</a>
+      <a href="#faq">Pitanja</a>
+    </nav>
+    <div class="actions">
+      <div class="langs"><a lang="en" href="../">EN</a><a lang="ru" href="../ru/">RU</a><a lang="sr" href="../sr/" aria-current="page">SR</a></div><a class="nav-cta" href="#download-app"><svg class="ico"><use href="#apple"/></svg>Preuzmi</a>
+      <button class="icon-btn menu-toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="ico"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="intro">
+    <div class="sky" aria-hidden="true"><canvas id="aurora"></canvas></div>
+    <div class="intro">
+      <h1 id="intro">Više agenata. <span>Jedan Mac.</span></h1>
+      <p>Pokrenite CLI sesije jednu pored druge. <span>Zadajte agentima cilj i pratite njihov rad.</span></p>
+      <div class="soundline">
+        <button class="sound" id="sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Pusti sa zvukom</span></button>
+        <a class="spec" href="#download-app">Besplatno za Apple silicon <svg class="ico"><use href="#diagonal"/></svg></a>
+      </div>
+    </div>
+    <div class="film-scroll">
+      <figure class="film-stage" id="film" aria-label="VibeVizor product film">
+        <div class="screen">
+          <div class="picture" id="cinema">
+            <video id="movie" playsinline muted autoplay loop preload="metadata" poster="../v2/media/poster.webp?v=7" width="1920" height="1080" aria-label="Manage CLI sessions, follow tasks in Supervisor and preview changes in the browser" controls>
+              <source src="../v2/media/vibevizor.mp4?v=8" type="video/mp4">
+              <track kind="chapters" src="../v2/media/chapters.vtt?v=7" srclang="sr-Latn" label="English">
+            </video>
+            <p class="media-error" role="status" hidden>Reprodukcija je zaustavljena. Pokušajte ponovo.</p>
+            <div class="playbar">
+              <button class="icon-btn" id="play-film" aria-label="Play film"><svg class="ico"><use href="#play"/></svg></button>
+              <output id="film-time" for="seek">0:00</output>
+              <input type="range" step="0.05" min="0" max="28" value="0" aria-label="Film position" id="seek">
+              <span>0:28</span>
+              <button class="icon-btn" id="mute" aria-label="Turn sound on"><svg class="ico"><use href="#muted"/></svg></button>
+              <a class="icon-btn" href="../v2/media/vibevizor.mp4?v=8" download="VibeVizor.mp4" aria-label="Save film" title="Save film"><svg class="ico"><use href="#download"/></svg></a>
+              <button class="icon-btn" id="fullscreen" aria-label="Full screen"><svg class="ico"><use href="#expand"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="scenes" role="group" aria-label="Jump to a scene">
+          <button data-time="0"><span>00:00</span>Terminali</button>
+          <button data-time="8"><span>00:08</span>Supervisor + Git</button>
+          <button data-time="18"><span>00:18</span>Alati</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <section class="story" id="sessions">
+    <div class="story-copy wrap">
+      <div class="eyebrow"><svg class="ico"><use href="#terminal"/></svg> CLI sesije</div>
+      <h2>Vaši terminali.<br><span>Jedna površina.</span></h2>
+      <p>Pokrenite Codex i Claude Code jedan pored drugog. Pošaljite isti zahtev oboma i pratite njihov rad, kod i rezultate testova.</p>
+      <button class="jump" data-time="0"><svg class="ico"><use href="#play"/></svg>Gledaj od 0:00</button>
+    </div>
+    <figure class="stack">
+      <button class="plane back" data-still="cli" aria-label="Enlarge CLI sessions"><img src="../v2/media/cli.webp?v=8" loading="lazy" width="2880" height="1800" alt="Two live terminal views above a TypeScript editor and shell."></button>
+      <div class="foreground">
+        <button class="plane near" data-still="workspace" aria-label="Enlarge full workspace">
+          <img src="../v2/media/workspace.webp?v=8" width="2880" height="1800" loading="lazy" alt="The native VibeVizor workspace with activity bars, tiled terminals and a review request.">
+          <video data-preview="../v2/media/sessions-preview.mp4?v=8" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </div>
+      <figcaption><button data-still="workspace">Otvori radni prostor <svg class="ico"><use href="#expand"/></svg></button></figcaption>
+    </figure>
+  </section>
+  <section class="story flipped" id="supervisor">
+    <div class="story-copy wrap">
+      <div class="eyebrow"><img src="../v2/media/mark.svg?v=2" alt=""> Supervisor <small>Eksperimentalno</small></div>
+      <h2>Zadajte cilj.<br><span>Pratite rad.</span></h2>
+      <p>Opišite zadatak u aplikaciji VibeVizor. Pratite paralelne zadatke i Git grane i odlučite kada želite nezavisan pregled koda.</p>
+      <button class="jump" data-time="8"><svg class="ico"><use href="#play"/></svg>Gledaj od 0:08</button>
+    </div>
+    <figure class="stack">
+      <button class="plane back" data-still="review" aria-label="Enlarge review request"><img src="../v2/media/review.webp?v=8" loading="lazy" width="2880" height="1800" alt="Supervisor requesting approval for a review."></button>
+      <div class="foreground">
+        <button class="plane near" data-still="sprint" aria-label="Enlarge the four worker sessions">
+          <img src="../v2/media/sprint.webp?v=8" loading="lazy" width="2880" height="1800" alt="Four structured sessions working on the Orbit sprint next to their task timeline.">
+          <video data-preview="../v2/media/supervisor-preview.mp4?v=7" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </div>
+      <figcaption>
+        <button data-still="progress">Dva agenta <svg class="ico"><use href="#expand"/></svg></button><i></i>
+        <button data-still="sprint">Četiri agenta <svg class="ico"><use href="#expand"/></svg></button><i></i>
+        <button data-still="review">Pregled <svg class="ico"><use href="#expand"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="tools" class="tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="eyebrow"><svg class="ico"><use href="#panes"/></svg> Alati</div>
+      <h2 id="tools-title">Od fajla <span>do pregledača.</span></h2>
+      <button class="jump" data-time="18"><svg class="ico"><use href="#play"/></svg>Gledaj od 0:18</button>
+      <div role="tablist" aria-label="Explore the workspace" class="tool-tabs">
+        <button role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="true" tabindex="0">Pregled</button>
+        <button role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1">Fajlovi</button>
+        <button role="tab" id="tab-lookup" aria-controls="panel-lookup" aria-selected="false" tabindex="-1">Brzo otvaranje</button>
+        <button role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="false" tabindex="-1">Uređivač</button>
+        <button role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false" tabindex="-1">Pregledač</button>
+        <button role="tab" id="tab-notebook" aria-controls="panel-notebook" aria-selected="false" tabindex="-1">Beleške</button>
+      </div>
+      <div role="tabpanel" id="panel-studio" aria-labelledby="tab-studio">
+        <p>Struktura projekta, kod, testovi i pregled stranice u istom prozoru.</p>
+        <button class="tool-screen" data-still="studio" aria-label="Enlarge overview screenshot">
+          <img src="../v2/media/studio.webp" loading="lazy" width="2880" height="1800" alt="Orbit with a file tree, two TypeScript editors and the player open in the built-in browser.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden>
+        <p>Pregledajte fajlove i omote albuma pre otvaranja.</p>
+        <button class="tool-screen" data-still="files" aria-label="Enlarge files screenshot">
+          <img src="../v2/media/files.webp" loading="lazy" width="2880" height="1800" alt="The file browser with rain.png selected and its cover art in the preview pane.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-lookup" aria-labelledby="tab-lookup" hidden>
+        <p>Unesite deo naziva ili putanje da biste otvorili izvorni kod ili testove.</p>
+        <button class="tool-screen" data-still="lookup" aria-label="Enlarge quick open screenshot">
+          <img src="../v2/media/lookup.webp" loading="lazy" width="2880" height="1800" alt="Quick Open finds src/search.ts and tests/search.test.ts for the query “search”.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-editor" aria-labelledby="tab-editor" hidden>
+        <p>Uredite funkciju pretrage pored testova koji je proveravaju.</p>
+        <button class="tool-screen" data-still="editor" aria-label="Enlarge editor screenshot">
+          <img src="../v2/media/editor.webp" loading="lazy" width="2880" height="1800" alt="Two native text editors show the search function and tests for a title, an artist and a blank query.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-browser" aria-labelledby="tab-browser" hidden>
+        <p>Isprobajte lokalnu stranicu uz kod. Pretraga po izvođaču Nova ovde pronalazi pesmu Rain.</p>
+        <button class="tool-screen" data-still="browser" aria-label="Enlarge browser screenshot">
+          <img src="../v2/media/browser.webp" loading="lazy" width="2880" height="1800" alt="A local Orbit page in the built-in browser shows the track Rain by Nova next to search.ts.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-notebook" aria-labelledby="tab-notebook" hidden>
+        <p>Čuvajte spisak zadataka uz projekat ili otvorite beleške radnog prostora i opšte beleške.</p>
+        <button class="tool-screen" data-still="notebook" aria-label="Enlarge notes screenshot">
+          <img src="../v2/media/notebook.webp" loading="lazy" width="2880" height="1800" alt="The Project tab in Notes holds the search checklist and the next step for Orbit.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="faq wrap">
+    <h2>Česta pitanja.</h2>
+    <div class="questions">
+      <details><summary>Koje agente mogu da koristim?</summary><p>VibeVizor ima podešavanja za Codex, Claude Code, GitHub Copilot CLI, Hermes i Pi. Možete dodati svoj CLI ili otvoriti komandnu liniju. Instalirajte svaki alat zasebno i prijavite se.</p></details>
+      <details><summary>Po čemu se sesije razlikuju od opcije Supervisor?</summary><p>U terminalu direktno šaljete zahteve CLI alatu. Eksperimentalni Supervisor može da podeli cilj na zadatke, dodeli ih agentima i zatraži nezavisan pregled. Dostupne uloge i radnje zavise od provajdera i dozvola.</p></details>
+      <details><summary>Šta se dešava kad zatvorim aplikaciju?</summary><p>CLI sesije koje koriste ugrađeni tmux mogu da nastave rad i ponovo se povežu pri sledećem pokretanju. Obične komandne linije rade drugačije. Izlaskom se zaustavljaju programski kontrolisani agenti i pauziraju njihovi zadaci.</p></details>
+      <details><summary>Da li je VibeVizor besplatan?</summary><p>Da. Pretplate i korišćenje AI servisa plaćaju se zasebno. Potreban je Mac sa Apple silicon čipom i sistemom macOS 14 ili novijim.</p></details>
+    </div>
+  </section>
+  <section class="outro" id="download-app">
+    <img src="../v2/media/app.png" width="124" height="124" loading="lazy" alt="">
+    <h2>Okupite svoje agente.</h2>
+    <p>Raspakujte arhivu, premestite VibeVizor u Applications,<br> zatim izaberite fasciklu projekta i instalirani CLI.</p>
+    <a class="button primary" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Preuzmi za Mac</a>
+    <p class="compat">Besplatno <i></i> macOS 14+ <i></i> Apple silicon</p>
+    <!-- RELEASE_META_START -->
+            <p class="build-meta">Verzija 1.1.49 · izdanje 74 · objavljeno <time datetime="2026-12-16T19:05:14+01:00">16. decembar 2026. u 19:05:14 CET</time></p>
+            <!-- RELEASE_META_END -->
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top" aria-label="VibeVizor home"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
+  <a href="https://github.com/setixela/agentrelay-download/releases/latest">Novosti <svg class="ico"><use href="#diagonal"/></svg></a>
+  <a href="https://github.com/setixela/agentrelay-download/issues">Pošalji utiske <svg class="ico"><use href="#diagonal"/></svg></a>
+  <button id="motion" aria-pressed="false">Smanji animacije</button>
+</footer>
+<dialog id="lightbox" aria-labelledby="still-name">
+  <div class="dialog-head"><strong id="still-name"></strong>
+    <button id="magnify" aria-pressed="false">Stvarna veličina</button>
+    <a class="icon-btn" id="save-image" download aria-label="Save image" title="Save image"><svg class="ico"><use href="#download"/></svg></a>
+    <button class="icon-btn dismiss" aria-label="Close screenshot"><svg class="ico"><use href="#close"/></svg></button>
+  </div>
+  <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+</dialog>
+<noscript><style>.tools [role="tabpanel"][hidden]{display:block!important;margin-top:48px}.tool-tabs,.jump,.sound,.scenes,.playbar,footer button {display:none!important}</style></noscript>
+</body></html>
