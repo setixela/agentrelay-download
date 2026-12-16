@@ -1,837 +1,224 @@
 <!doctype html>
-<html lang="ru" data-lang="ru" data-route="ru">
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta property="og:image" content="https://vibevizor.com/og.png">
-<meta property="og:locale" content="ru_RU">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VibeVizor — рабочее пространство для CLI-агентов на macOS</title>
-<!--
-  VibeVizor website source, staged locally for publication.
-  RU by default; open with #en (or ?lang=en) for the English page.
-  Logo artwork: the existing exports in design/logo/exports/ (unchanged).
-  Palette: source-derived dark slate and blue; white PNGs are unchanged.
-  Fonts: fonts/ (copied from the current site, OFL; see fonts/README.md).
-  Content: published artifact metadata; this source is unreleased.
--->
-<style>
-  @font-face { font-family: "Geologica"; font-style: normal; font-weight: 300 700; font-display: block; src: url("fonts/geologica-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-  @font-face { font-family: "Geologica"; font-style: normal; font-weight: 300 700; font-display: block; src: url("fonts/geologica-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: block; src: url("fonts/jetbrainsmono-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
-  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: block; src: url("fonts/jetbrainsmono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-
-  .build-meta { margin: 0; font: inherit; }
-  :root {
-    --vv-canvas: #0E131C;
-    --vv-surface: #1A1F2B;
-    --vv-toolbar: #131721;
-    --vv-line: #353A44;
-    --vv-text: #DEE6F5;
-    --vv-secondary: #B4BCCB;
-    --vv-muted: #8FA1BA;
-    --vv-accent: #578CFF;
-
-    --codex: #8C6EFF;
-    --claude: #FF8F4D;
-    --hermes: #33C7A8;
-    --pi: oklch(0.67 0.17 258);
-    --copilot: oklch(0.76 0.11 250);
-
-    /* The replica shows the real app palette, which the rebrand does not recolour. */
-    --app-canvas: #0e131c; --app-canvas-2: #1A1F2B; --app-toolbar: #131721;
-    --app-title: #1F2430; --app-term: #151921; --app-line: #2a3142;
-    --app-ink: #DEE6F5; --app-dim: #8FA1BA; --app-accent: #578cff;
-    --app-ok: #4dc785; --app-warn: #FFA852;
-    --app-font: 12px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-
-    --font: "Geologica", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --gutter: clamp(20px, 5vw, 72px);
-    --max: 1296px;
-    /* Distance from the content edge to the viewport edge, used by the bleeding replica. */
-    --bleed: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter));
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--vv-canvas); color: var(--vv-text); }
-  body { margin: 0; font: 400 18px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  html[data-lang="ru"] .en, html[data-lang="en"] .ru { display: none !important; }
-  a { color: inherit; }
-  code, .mono { font-family: var(--mono); font-size: .86em; }
-  code { background: var(--vv-toolbar); border: 1px solid var(--vv-line); border-radius: 6px; padding: 1px 6px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-  .skip { position: absolute; left: -999px; }
-  .skip:focus { min-height: 44px; display: inline-flex; align-items: center; left: 16px; top: 16px; background: var(--vv-accent); color: var(--vv-canvas); padding: 8px 12px; border-radius: 8px; z-index: 20; }
-  :focus-visible { outline: 2px solid var(--vv-accent); outline-offset: 2px; border-radius: 6px; }
-  .brand-mark { filter: none; }
-
-  html { scroll-padding-top: 84px; }
-
-  /* Header */
-  header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--vv-canvas) 86%, transparent); backdrop-filter: blur(12px); }
-  header.top .wrap { height: 72px; display: flex; align-items: center; gap: 32px; }
-  .lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-  .lockup .mark { height: 32px; width: auto; display: block; }
-  .lockup .word { height: 18px; width: auto; display: block; }
-  nav.main { margin-left: auto; display: flex; gap: 28px; font-size: 15px; color: var(--vv-secondary); }
-  nav.main a { text-decoration: none; }
-  nav.main a:hover { color: var(--vv-text); }
-  .lang { display: flex; border: 1px solid var(--vv-line); border-radius: 999px; padding: 3px; font: 600 12px/1 var(--font); letter-spacing: .06em; }
-  .lang button { all: unset; cursor: pointer; padding: 7px 10px; border-radius: 999px; color: var(--vv-muted); }
-  html[data-lang="ru"] .lang [data-set="ru"], html[data-lang="en"] .lang [data-set="en"] { background: var(--vv-surface); color: var(--vv-text); }
-  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px/1 var(--font); border-radius: 12px; padding: 13px 18px; white-space: nowrap; }
-  .btn-outline { border: 1px solid var(--vv-line); color: var(--vv-text); }
-  .btn-outline:hover { border-color: var(--vv-accent); }
-  .btn-primary { background: var(--vv-accent); color: var(--vv-canvas); padding: 18px 26px; font-size: 17px; }
-  .btn svg { width: 16px; height: 16px; }
-
-  /* Hero */
-  .hero { position: relative; padding: 40px 0 0; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 44px; align-items: center; }
-  .hero-grid > * { min-width: 0; }
-  .eyebrow { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--vv-muted); margin-bottom: 26px; }
-  .eyebrow img { height: 40px; width: auto; display: block; }
-  h1 { font-weight: 350; font-size: 58px; line-height: 1.04; letter-spacing: -.025em; margin: 0 0 24px; }
-  h1 .accent { color: var(--vv-secondary); }
-  .lead { font-size: 19px; color: var(--vv-secondary); margin: 0 0 32px; max-width: 62ch; }
-  .meta { margin-top: 18px; font-size: 14px; color: var(--vv-muted); line-height: 1.7; }
-  .meta .release { font-family: var(--mono); font-size: 11.5px; border-bottom: 1px dashed var(--vv-line); }
-
-  /* The eye watching over the workspace: white PNG, tucked one third behind the replica's top edge. */
-  .stage { position: relative; margin-right: calc(16px - var(--bleed)); padding-top: 86px; }
-  .watch { position: absolute; top: 0; left: 50%; width: 440px; transform: translateX(-50%); display: block; }
-  .replica-frame { position: relative; z-index: 1; }
-  .replica-scale { transform-origin: 0 0; width: 760px; }
-  .app { width: 760px; height: 500px; border-radius: 12px; overflow: hidden; background: var(--app-canvas); border: 1px solid #000; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255,255,255,.07); font: var(--app-font); color: var(--app-ink); display: grid; grid-template-rows: 38px 1fr; }
-  .app-bar { background: var(--app-toolbar); border-bottom: 1px solid var(--app-line); display: flex; align-items: center; gap: 8px; padding: 0 10px; white-space: nowrap; }
-  .lights { display: flex; gap: 7px; margin-right: 6px; }
-  .lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; display: block; }
-  .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
-  .ws { font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--app-title); }
-  .chip { padding: 3px 8px; border-radius: 6px; color: var(--app-dim); display: inline-flex; gap: 6px; align-items: center; }
-  .chip b { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-  .chip.sel { background: var(--app-title); color: var(--app-ink); }
-  .app-bar .sp { flex: 1; }
-  .tbtn { width: 26px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: var(--app-dim); }
-  .tbtn.on { background: color-mix(in srgb, var(--app-accent) 28%, transparent); color: var(--app-ink); }
-  .app-body { display: grid; grid-template-columns: 1fr 252px; min-height: 0; }
-  .canvas { padding: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; background: var(--app-canvas); min-height: 0; }
-  .card { background: var(--app-term); border: 1px solid var(--app-line); border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: 24px 1fr 20px; min-height: 0; }
-  .card.tall { grid-row: span 2; }
-  .card-h { background: var(--app-title); display: flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 11px; white-space: nowrap; }
-  .card-h .n { color: var(--app-dim); }
-  .pill { margin-left: auto; font-size: 10px; padding: 1px 7px; border-radius: 99px; border: 1px solid; }
-  .pill.work { color: var(--app-warn); border-color: color-mix(in srgb, var(--app-warn) 50%, transparent); }
-  .pill.done { color: var(--app-ok); border-color: color-mix(in srgb, var(--app-ok) 50%, transparent); }
-  .pill.idle { color: var(--app-dim); border-color: var(--app-line); }
-  .term { font: 10.5px/1.6 var(--mono); padding: 6px 9px; color: #c9d1e0; overflow: hidden; white-space: pre; }
-  .term .d { color: var(--app-dim); } .term .g { color: var(--app-ok); } .term .y { color: var(--app-warn); } .term .u { color: #8fb4ff; text-decoration: underline; }
-  .path { font: 10px/20px var(--mono); color: var(--app-dim); padding: 0 8px; border-top: 1px solid var(--app-line); white-space: nowrap; overflow: hidden; }
-  .vvpanel { background: var(--app-canvas-2); border-left: 1px solid var(--app-line); display: grid; grid-template-rows: 34px 30px auto 1fr auto 40px; min-height: 0; }
-  .vv-h { display: flex; align-items: center; gap: 7px; padding: 0 10px; font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--app-line); }
-  .vv-h .x { margin-left: auto; color: var(--app-dim); font-weight: 400; }
-  .tabs { display: flex; gap: 4px; padding: 5px 10px; }
-  .tabs span { padding: 2px 10px; border-radius: 6px; color: var(--app-dim); font-size: 11px; }
-  .tabs span.on { background: var(--app-title); color: var(--app-ink); }
-  .roles { margin: 2px 10px 6px; font-size: 11px; color: var(--app-dim); display: flex; justify-content: space-between; }
-  .tasks { overflow: hidden; padding: 0 6px; }
-  .task { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; font-size: 11.5px; white-space: nowrap; }
-  .task:nth-child(odd) { background: rgba(255,255,255,.025); }
-  .st { margin-left: auto; font-size: 10px; padding: 0 6px; border-radius: 4px; }
-  .st.v { color: var(--app-ok); background: color-mix(in srgb, var(--app-ok) 14%, transparent); }
-  .st.c { color: #8fb4ff; background: color-mix(in srgb, var(--app-accent) 18%, transparent); }
-  .st.p { color: var(--app-dim); background: rgba(255,255,255,.06); }
-  .st.s { color: var(--app-warn); background: color-mix(in srgb, var(--app-warn) 14%, transparent); }
-  .tray { margin: 6px 8px; border: 1px solid color-mix(in srgb, var(--app-accent) 45%, transparent); background: color-mix(in srgb, var(--app-accent) 10%, transparent); border-radius: 8px; padding: 7px 9px; font-size: 11px; }
-  .tray b { display: block; margin-bottom: 4px; }
-  .tray .r { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--app-dim); }
-  .tray .r u, .ubtn { color: #fff; text-decoration: none; background: var(--app-accent); padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
-  .composer { margin: 0 8px 8px; border: 1px solid var(--app-line); border-radius: 8px; padding: 6px 9px; color: var(--app-dim); font-size: 11.5px; }
-  .caption { margin: 22px 0 0; font-size: 13px; color: var(--vv-muted); max-width: 76ch; }
-
-  /* Product visuals in sections: crops of the same replica, app palette. */
-  .shot { background: var(--app-canvas); border: 1px solid #000; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 90px -40px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255,255,255,.07); font: var(--app-font); color: var(--app-ink); }
-  .shot-h { height: 32px; background: var(--app-toolbar); border-bottom: 1px solid var(--app-line); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--app-dim); font-size: 11.5px; white-space: nowrap; }
-  .shot-h .lights i { width: 9px; height: 9px; }
-  .shot-h strong { color: var(--app-ink); font-weight: 600; }
-  .visual { margin-top: 44px; }
-  /* 5. statuses + timeline */
-  .vis-term .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
-  .vis-term .card { grid-template-rows: 24px auto; }
-  .vis-term .term { height: 84px; }
-  .timeline { border-top: 1px solid var(--app-line); background: var(--app-canvas-2); padding: 10px 14px 14px; }
-  .tl-h { display: flex; justify-content: space-between; color: var(--app-dim); font-size: 11px; margin-bottom: 8px; }
-  .tl-h b { color: var(--app-ink); font-weight: 600; }
-  .lane { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; align-items: center; font-size: 11px; color: var(--app-dim); padding: 3px 0; }
-  .track { position: relative; height: 10px; border-radius: 3px; background: rgba(255,255,255,.04); }
-  .track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
-  .lane .tot { text-align: right; font-family: var(--mono); font-size: 10.5px; }
-  .ticks { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; font: 10px/1 var(--mono); color: var(--app-dim); margin-top: 6px; }
-  .ticks span { display: flex; justify-content: space-between; }
-  /* 6. persistence */
-  .vis-persist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
-  .vis-persist .shot-h { height: 26px; }
-  .mini { padding: 8px; display: grid; gap: 6px; }
-  .mini .card { grid-template-rows: 22px auto; }
-  .mini .term { font-size: 9.5px; padding: 4px 8px; height: 46px; }
-  .tmux { padding: 12px; display: grid; gap: 8px; font: 10.5px/1.5 var(--mono); color: #c9d1e0; min-height: 141px; align-content: center; }
-  .tmux div { border: 1px dashed var(--app-line); border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between; }
-  .tmux .g { color: var(--app-ok); }
-  .closed { opacity: .5; }
-  .vp-cap { font-size: 14px; color: var(--vv-secondary); margin-top: 12px; }
-  .vp-cap b { display: block; font: 500 12px/1 var(--mono); color: var(--vv-accent); margin-bottom: 6px; }
-  /* 7. layouts */
-  .layouts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-  .lay { aspect-ratio: 16 / 10; width: 100%; border: 1px solid #000; box-shadow: 0 0 0 1px rgba(255,255,255,.07); border-radius: 10px; padding: 7px; display: grid; gap: 5px; background: var(--app-canvas); }
-  .lay i { background: var(--app-term); border: 1px solid var(--app-line); border-top: 6px solid var(--app-title); border-radius: 4px; display: block; }
-  .lay i.c1 { border-top-color: color-mix(in srgb, var(--codex) 70%, var(--app-title)); }
-  .lay i.c2 { border-top-color: color-mix(in srgb, var(--claude) 70%, var(--app-title)); }
-  .lay i.c3 { border-top-color: color-mix(in srgb, var(--hermes) 70%, var(--app-title)); }
-  .lay-cap { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--vv-secondary); margin-top: 12px; }
-  /* 8. git */
-  .vis-git .body { display: grid; grid-template-columns: 200px 1fr; min-height: 300px; }
-  .files { border-right: 1px solid var(--app-line); background: var(--app-canvas-2); padding: 8px 6px; font-size: 11.5px; }
-  .files .grp { color: var(--app-dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 6px 4px; }
-  .files .f { display: flex; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
-  .files .f.on { background: var(--app-title); }
-  .files .f em { font-style: normal; font: 600 10px/1 var(--mono); width: 12px; }
-  .files .f .ct { margin-left: auto; font: 10px/1 var(--mono); color: var(--app-dim); }
-  .M { color: var(--app-warn); } .A { color: var(--app-ok); }
-  .diff { font: 10.5px/1.75 var(--mono); color: #c9d1e0; min-width: 0; }
-  .diff .hunk { color: var(--app-dim); background: rgba(255,255,255,.03); padding: 2px 10px; display: flex; justify-content: space-between; align-items: center; font-family: var(--app-font); font-size: 11px; }
-  .diff .ln { display: grid; grid-template-columns: 18px 30px 1fr; padding: 0 10px 0 6px; white-space: pre; overflow: hidden; }
-  .diff .ln span:nth-child(2) { color: var(--app-dim); }
-  .diff .add { background: color-mix(in srgb, var(--app-ok) 13%, transparent); }
-  .diff .del { background: color-mix(in srgb, #ff6b6b 13%, transparent); }
-  .diff .sel span:first-child::before { content: "✓"; color: var(--app-ok); }
-  /* 9. panels */
-  .vis-panels .body { display: grid; grid-template-columns: 1fr 300px; height: 230px; }
-  .vis-panels .canvas { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
-  .side { border-left: 1px solid var(--app-line); background: var(--app-canvas-2); display: grid; grid-template-rows: 30px 1fr; min-height: 0; }
-  .side .tabs { border-bottom: 1px solid var(--app-line); }
-  .tree { padding: 6px 8px; font-size: 11.5px; overflow: hidden; }
-  .tree div { display: flex; gap: 6px; padding: 2px 4px; white-space: nowrap; }
-  .tree .ind { padding-left: 18px; } .tree .ind2 { padding-left: 32px; }
-  .tree em { margin-left: auto; font: 600 10px/1.6 var(--mono); font-style: normal; }
-  .tree .dir { color: var(--app-dim); }
-  /* motif divider */
-  .motif { display: flex; align-items: center; gap: 28px; margin-top: 128px; }
-  .motif::before, .motif::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--vv-line)); }
-  .motif::after { background: linear-gradient(90deg, var(--vv-line), transparent); }
-  .motif img { height: 56px; width: auto; display: block; }
-  /* 10. coordinator */
-  .vis-plan { max-width: 520px; justify-self: end; width: 100%; }
-  .plan { padding: 12px; display: grid; gap: 8px; background: var(--app-canvas-2); }
-  .plan-h { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-  .stage-row { border: 1px solid var(--app-line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 3px; background: var(--app-term); }
-  .stage-row .t { display: flex; justify-content: space-between; color: var(--app-dim); font-size: 10.5px; }
-  .stage-row .w { display: flex; gap: 6px; align-items: center; font-size: 10.5px; color: var(--app-dim); }
-  .stage-row .w b { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-  .plan .foot { display: flex; justify-content: space-between; align-items: center; color: var(--app-dim); font-size: 11px; padding-top: 2px; }
-  /* 11. automation */
-  .vis-code pre { margin: 0; padding: 16px 18px; font: 12px/1.7 var(--mono); color: #c9d1e0; white-space: pre; overflow: hidden; }
-  .vis-code .k { color: #8fb4ff; } .vis-code .s { color: var(--app-ok); } .vis-code .d { color: var(--app-dim); }
-
-  /* Sections */
-  section.wrap { margin-top: 128px; }
-  h2 { font-weight: 350; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 18px; max-width: 22ch; }
-  .sub { color: var(--vv-secondary); max-width: 62ch; margin: 0 0 44px; }
-  .split .sub { margin-bottom: 28px; }
-  h3 { font-weight: 500; font-size: 20px; margin: 0 0 8px; letter-spacing: -.01em; }
-  .grid { display: grid; gap: 16px; }
-  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tile { background: var(--vv-surface); border: 1px solid var(--vv-line); border-radius: 16px; padding: 24px; }
-  .tile p { margin: 0; color: var(--vv-secondary); font-size: 16px; }
-  .tile.exp { border-color: color-mix(in srgb, var(--vv-accent) 55%, var(--vv-line)); }
-  .badge { display: inline-block; font: 600 11px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--vv-accent); border: 1px solid var(--vv-accent); border-radius: 999px; padding: 5px 9px; vertical-align: middle; margin-left: 8px; }
-  h2 .badge { font-size: 12px; position: relative; top: -6px; }
-  .providers { margin-top: 64px; border-top: 1px solid var(--vv-line); border-bottom: 1px solid var(--vv-line); }
-  .providers .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; color: var(--vv-secondary); font-size: 16px; padding: 18px 0; }
-  .providers .row .label { color: var(--vv-muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-right: 8px; }
-  .providers b { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
-  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
-  .step { counter-increment: s; border-top: 2px solid var(--vv-line); padding-top: 18px; }
-  .step:last-child { border-top-color: var(--vv-accent); }
-  .step::before { content: counter(s, decimal-leading-zero); font: 500 13px/1 var(--mono); color: var(--vv-accent); display: block; margin-bottom: 14px; }
-  .step p { margin: 0; color: var(--vv-secondary); font-size: 15.5px; }
-  .note { margin-top: 28px; font-size: 14.5px; color: var(--vv-muted); max-width: 70ch; border-left: 2px solid var(--vv-line); padding-left: 16px; }
-  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
-  .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  ul.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  ul.facts li { padding-left: 24px; position: relative; color: var(--vv-secondary); }
-  ul.facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--vv-accent); }
-  .kbd-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; font-size: 15.5px; color: var(--vv-secondary); }
-  .kbd-list div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--vv-line); padding: 10px 0; gap: 12px; }
-  kbd { font: 500 13px/1 var(--mono); color: var(--vv-text); background: var(--vv-surface); border: 1px solid var(--vv-line); border-radius: 6px; padding: 4px 7px; white-space: nowrap; }
-  .install .tile h3::before { font: 500 13px/1 var(--mono); color: var(--vv-accent); display: block; margin-bottom: 12px; }
-  .install .tile:nth-child(1) h3::before { content: "01"; } .install .tile:nth-child(2) h3::before { content: "02"; } .install .tile:nth-child(3) h3::before { content: "03"; }
-  .cta-end { margin-top: 40px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .cta-end .meta { margin: 0; }
-  footer { margin-top: 112px; background: var(--vv-toolbar); border-top: 1px solid var(--vv-line); padding: 48px 0 56px; font-size: 14.5px; color: var(--vv-muted); }
-  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-  footer img.sq { width: 168px; display: block; margin: -26px 0 6px -20px; }
-  footer a { text-decoration: none; color: var(--vv-secondary); display: block; margin: 6px 0; }
-  footer h4 { margin: 0 0 10px; color: var(--vv-text); font-weight: 500; font-size: 14px; }
-
-  /* Mobile */
-  @media (max-width: 860px) {
-    html { scroll-padding-top: 76px; }
-    .lockup { min-height: 44px; }
-    footer a { display: flex; align-items: center; min-height: 44px; margin: 0; }
-    nav.main, .btn-outline .t { display: none; }
-    header.top .wrap { gap: 12px; height: 64px; }
-    .lockup .word { display: none; }
-    .lang { margin-left: auto; }
-    .lang button { box-sizing: border-box; min-width: 44px; min-height: 44px; text-align: center; }
-    .btn-outline { padding: 11px 13px; min-height: 44px; }
-    .hero { padding-top: 22px; }
-    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .eyebrow { margin-bottom: 16px; gap: 12px; font-size: 13px; }
-    .eyebrow img { height: 32px; }
-    h1 { font-size: 38px; margin-bottom: 14px; }
-    .lead { font-size: 16px; line-height: 1.45; margin-bottom: 18px; }
-    .btn-primary { width: 100%; justify-content: center; padding: 16px 20px; }
-    .meta { margin-top: 10px; font-size: 13px; line-height: 1.55; }
-    .meta .release { font-size: 11px; }
-    /* Replica stacked to the column at 1x: toolbar, agent card, VibeVizor panel. */
-    .stage { margin-right: 0; padding-top: 0; }
-    .watch { display: none; }
-    .replica-scale { width: 100%; transform: none !important; }
-    .app { width: 100% !important; height: auto; grid-template-rows: 32px auto; }
-    .app-bar .chip:not(.sel), .app-bar .tbtn:not(.on) { display: none; }
-    .app-body { grid-template-columns: minmax(0, 1fr); }
-    .canvas { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 6px; }
-    .card.ed, .card.cl { display: none; }
-    .card.tall { grid-row: auto; grid-template-rows: 24px auto; }
-    .hero .card .term { max-height: 57px; padding-bottom: 0; }
-    .hero .card .path { display: none; }
-    .vvpanel { border-left: 0; border-top: 1px solid var(--app-line); grid-template-rows: 30px auto auto; }
-    .vvpanel .tabs, .vvpanel .roles, .vvpanel .composer { display: none; }
-    .vvpanel .task:nth-child(n+3) { display: none; }
-    .tray { margin: 4px 6px 6px; }
-    .caption { margin-top: 16px; }
-    section.wrap { margin-top: 80px; }
-    .motif { margin-top: 80px; gap: 16px; }
-    .motif img { height: 40px; }
-    h2 { font-size: 30px; }
-    .g4, .g3, .split, .split.even, .kbd-list, footer .cols, .vis-persist { grid-template-columns: minmax(0, 1fr); }
-    .split { gap: 32px; }
-    .layouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vis-term .cards3 { grid-template-columns: minmax(0, 1fr); }
-    .vis-term .card:nth-child(n+2) .term { display: none; }
-    .lane, .ticks { grid-template-columns: 84px 1fr 52px; }
-    .vis-git .body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .files { border-right: 0; border-bottom: 1px solid var(--app-line); }
-    .vis-panels .body { grid-template-columns: minmax(0, 1fr); height: auto; }
-    .vis-panels .canvas { display: none; }
-    .side { border-left: 0; }
-    .vis-plan { justify-self: stretch; max-width: none; }
-    .vis-code pre { font-size: 10.5px; padding: 12px; white-space: pre-wrap; word-break: break-all; }
-    .steps { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 32px; }
-    .step { padding: 16px 0 18px; }
-    .cta-end { gap: 14px; }
-    .cta-end .btn-primary { width: 100%; }
-    footer { margin-top: 80px; }
-    body { font-size: 16px; }
-  }
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060811">
+  <link rel="alternate" hreflang="ru" href="./">
+  <link rel="alternate" hreflang="en" href="en/">
+  <meta name="description" content="Терминалы, ИИ-агенты, Git, редактор кода и браузер в одном окне на Mac.">
+  <title>VibeVizor — рабочее пространство для ИИ-агентов на Mac</title>
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="preload" as="font" href="v2/fonts/quicksand-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/geologica-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="v2/style.css?v=7">
+  <link rel="preload" as="image" href="v2/media/poster.webp?v=7">
+  <script defer src="v2/motion.js"></script>
+  <script defer src="v2/site.js?v=8"></script>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="vv-accent" color-interpolation-filters="sRGB">
-    <feFlood flood-color="#578CFF"/>
-    <feComposite in2="SourceAlpha" operator="in"/>
-  </filter>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 1c.1 1.2-.5 2.6-1.2 3.5-.9 1-2.2 1.8-3.5 1.7-.1-1.3.5-2.6 1.3-3.5.8-.9 2.3-1.6 3.4-1.7Zm4.1 16.2c-.5 1.3-.8 1.9-1.5 3-1 1.5-2.3 3.3-3.9 3.3-1.4 0-1.8-.9-3.8-.9s-2.6.9-3.9.9c-1.6 0-2.8-1.6-3.8-3.1C1.5 16.2 1.2 11.3 3 8.7c1.1-1.6 2.8-2.6 4.6-2.6 1.6 0 3 .9 4.3.9s2.9-1.1 4.9-1.1c.7 0 3.1.2 4.7 2.5-4.1 2.3-3.4 7.4-.3 8.8Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.9c0-1 1-1.5 1.9-1l11.1 7.1a1.2 1.2 0 0 1 0 2L8.7 20.1c-.9.5-1.9 0-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  <symbol id="panes" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16m0-8h13"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
 </svg>
-<a class="skip" href="#main"><span class="ru">К содержимому</span><span class="en">Skip to content</span></a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="lockup" href="./" aria-label="VibeVizor">
-      <img class="mark" src="assets/vibevizor-mark-white.png" alt="">
-      <img class="word" src="assets/vibevizor-wordmark-white.png" alt="">
-    </a>
-    <nav class="main" aria-label="Sections">
-      <a href="#overview"><span class="ru">Возможности</span><span class="en">Features</span></a>
-      <a href="#git">Git</a>
-      <a href="#coordinator">VibeVizor</a>
-      <a href="#install"><span class="ru">Установка</span><span class="en">Install</span></a>
+<a href="#main" class="skip">К содержимому</a>
+<header>
+  <div class="nav wrap">
+    <a class="brand" aria-label="VibeVizor home" href="#top"><img src="v2/media/mark.svg?v=2" alt=""><img src="v2/media/wordmark.svg" alt=""></a>
+    <nav id="links" aria-label="Main">
+      <a href="#film">Видео</a>
+      <a href="#sessions">Терминалы</a>
+      <a href="#supervisor">Supervisor</a>
+      <a href="#tools">Инструменты</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-set="ru" lang="ru">RU</button><button data-set="en" lang="en">EN</button>
+    <div class="actions">
+      <a href="en/" lang="en">EN</a>
+      <a class="nav-cta" href="#download-app"><svg class="ico"><use href="#apple"/></svg>Скачать</a>
+      <button class="icon-btn menu-toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="ico"><use href="#menu"/></svg></button>
     </div>
-    <a class="btn btn-outline" href="#install" aria-label="Download">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg>
-      <span class="t"><span class="ru">Скачать</span><span class="en">Download</span></span>
-    </a>
   </div>
 </header>
-
 <main id="main">
-  <!-- 2. Hero -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">
-          <img class="brand-mark" src="assets/vibevizor-mark-white.png" alt="">
-
-        </div>
-        <h1>
-          <span class="ru">Все CLI-агенты&nbsp;—<br><span class="accent">в одном окне.</span></span>
-          <span class="en">Every CLI agent,<br><span class="accent">in one window.</span></span>
-        </h1>
-        <p class="lead">
-          <span class="ru">VibeVizor — нативное рабочее пространство для macOS. Codex, Claude Code, GitHub Copilot CLI, Pi, Hermes и ваши CLI работают рядом на общем холсте, а редактор, Git-клиент, браузер и заметки — в том же окне. CLI-агенты в tmux работают и после закрытия приложения.</span>
-          <span class="en">VibeVizor is a native macOS workspace. Codex, Claude Code, GitHub Copilot CLI, Pi, Hermes and your own CLIs run side by side on one canvas, with an editor, a Git client, a browser and notes in the same window. CLI agents in tmux keep working after you quit the app.</span>
-        </p>
-        <a class="btn btn-primary" href="#install">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg>
-          <span class="ru">Скачать для macOS</span><span class="en">Download for macOS</span>
-        </a>
-        <div class="meta">
-          <span class="ru">macOS 14 и новее · Apple Silicon (arm64) · бесплатно</span>
-          <span class="en">macOS 14 or later · Apple Silicon (arm64) · free</span><br>
-          <!-- RELEASE_META_START -->
-            <p class="build-meta">Версия 1.1.48 · сборка 73 · опубликовано <time datetime="2026-12-11T22:53:48+01:00">11 декабря 2026, 22:53:48 CET</time></p>
-            <!-- RELEASE_META_END -->
-        </div>
+  <section class="hero" aria-labelledby="intro">
+    <div class="sky" aria-hidden="true"><canvas id="aurora"></canvas></div>
+    <div class="intro">
+      <h1 id="intro">Много агентов. <span>Один Mac.</span></h1>
+      <p>Запускайте CLI-сессии рядом. <span>Поставьте агентам цель и следите за результатом.</span></p>
+      <div class="soundline">
+        <button class="sound" id="sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Со звуком</span></button>
+        <a class="spec" href="#download-app">Бесплатно для Apple silicon <svg class="ico"><use href="#diagonal"/></svg></a>
       </div>
-
-      <div class="stage">
-        <img class="watch brand-mark" src="assets/vibevizor-mark-white.png" alt="">
-        <div class="replica-frame" id="replica-frame">
-          <div class="replica-scale" id="replica-scale">
-            <div class="app" role="img" aria-label="VibeVizor workspace: two agents, an editor and the VibeVizor coordinator panel">
-              <div class="app-bar">
-                <span class="lights"><i></i><i></i><i></i></span>
-                <span class="ws">acme-web ▾</span>
-                <span class="chip sel"><b style="background:var(--codex)"></b>#1 Codex</span>
-                <span class="chip"><b style="background:var(--claude)"></b>#2 Claude Code</span>
-                <span class="chip"><b style="background:var(--app-dim)"></b>#3 nav.tsx</span>
-                <span class="sp"></span>
-                <span class="tbtn" title="Git">⑂</span>
-                <span class="tbtn" title="Activity timeline">≡</span>
-                <span class="tbtn on" title="VibeVizor">✦</span>
-              </div>
-              <div class="app-body">
-                <div class="canvas">
-                  <div class="card tall">
-                    <div class="card-h"><span class="n">#1</span> Codex · acme-web <span class="pill work">Working</span></div>
-<div class="term"><span class="d">›</span> Add rate limiting to /api/search
-<span class="d">•</span> Reading src/api/search.ts
-<span class="g">✓</span> Edited <span class="u">search.ts</span> <span class="g">+24</span> <span class="y">−3</span>
-<span class="g">✓</span> Edited <span class="u">limiter.ts</span> <span class="g">+31</span>
-<span class="d">•</span> Running npm test
-  <span class="y">2 failed</span>, 38 passed
-<span class="d">•</span> Fixing <span class="u">limiter.test.ts:57</span>
-<span class="d">•</span> Re-running npm test
-  <span class="g">✓ 40 passed</span></div>
-                    <div class="path">~/dev/acme-web · rate-limit</div>
-                  </div>
-                  <div class="card cl">
-                    <div class="card-h"><span class="n">#2</span> Claude Code · acme-web <span class="pill done">Done</span></div>
-<div class="term"><span class="d">›</span> Make the nav sticky on mobile
-<span class="g">⏺</span> Update(<span class="u">src/nav.tsx:42</span>)
-  <span class="d">⎿</span> Updated <span class="g">+6</span> <span class="y">−1</span>
-<span class="g">⏺</span> Bash(npm test)
-  <span class="d">⎿</span> 40 passed</div>
-                    <div class="path">~/dev/acme-web-nav · sticky-nav</div>
-                  </div>
-                  <div class="card ed">
-                    <div class="card-h"><span class="n">#3</span> nav.tsx</div>
-<div class="term"><span class="d">41</span>  return (
-<span class="d">42</span>    &lt;nav className=<span class="g">"nav nav--sticky"</span>&gt;
-<span class="d">43</span>      &lt;button onClick={toggle}&gt;
-<span class="d">44</span>      &lt;ul className=<span class="g">"nav-list"</span>&gt;</div>
-                    <div class="path">~/dev/acme-web-nav/src/nav.tsx</div>
-                  </div>
-                </div>
-                <aside class="vvpanel">
-                  <div class="vv-h">✦ VibeVizor <span class="x">⌄</span></div>
-                  <div class="tabs"><span>Chat</span><span class="on">Tasks</span></div>
-                  <div class="roles"><span>Roles</span><span>10/16 enabled · 2 working</span></div>
-                  <div class="tasks">
-                    <div class="task">Sticky nav on mobile <span class="st v">Verified</span></div>
-                    <div class="task">Add rate limiting <span class="st c">Checking</span></div>
-                    <div class="task">Paginate /orders list <span class="st v">Verified</span></div>
-                    <div class="task">Cache product search <span class="st v">Verified</span></div>
-                    <div class="task">Migrate session store <span class="st s">Stopped</span></div>
-                    <div class="task">Document the REST API <span class="st v">Verified</span></div>
-                    <div class="task">Trim bundle size <span class="st p">Proposed</span></div>
-                  </div>
-                  <div class="tray"><b>2 items are waiting for you</b><div class="r"><span>Plan v1 · Checkout flow</span><u>Review &amp; start…</u></div></div>
-                  <div class="composer">Message to VibeVizor</div>
-                </aside>
-              </div>
+    </div>
+    <div class="film-scroll">
+      <figure class="film-stage" id="film" aria-label="VibeVizor product film">
+        <div class="screen">
+          <div class="picture" id="cinema">
+            <video id="movie" playsinline muted autoplay loop preload="metadata" poster="v2/media/poster.webp?v=7" width="1920" height="1080" aria-label="Manage CLI sessions, follow tasks in Supervisor and preview changes in the browser" controls>
+              <source src="v2/media/vibevizor.mp4?v=8" type="video/mp4">
+              <track kind="chapters" src="v2/media/chapters.vtt?v=7" srclang="ru" label="English">
+            </video>
+            <p class="media-error" role="status" hidden>Видео остановлено. Нажмите кнопку воспроизведения.</p>
+            <div class="playbar">
+              <button class="icon-btn" id="play-film" aria-label="Play film"><svg class="ico"><use href="#play"/></svg></button>
+              <output id="film-time" for="seek">0:00</output>
+              <input type="range" step="0.05" min="0" max="28" value="0" aria-label="Film position" id="seek">
+              <span>0:28</span>
+              <button class="icon-btn" id="mute" aria-label="Turn sound on"><svg class="ico"><use href="#muted"/></svg></button>
+              <a class="icon-btn" href="v2/media/vibevizor.mp4?v=8" download="VibeVizor.mp4" aria-label="Save film" title="Save film"><svg class="ico"><use href="#download"/></svg></a>
+              <button class="icon-btn" id="fullscreen" aria-label="Full screen"><svg class="ico"><use href="#expand"/></svg></button>
             </div>
           </div>
         </div>
-        <p class="caption">
-          <span class="ru">Демо на вымышленном проекте. Статус в заголовке окна показывает, кто работает, а кто закончил; щелчок по пути открывает файл в редакторе. Справа — экспериментальный координатор VibeVizor.</span>
-          <span class="en">A demo with a fictional project. The status in each window header shows who is working and who has finished; clicking a path opens the file in the editor. On the right is the experimental VibeVizor coordinator.</span>
-        </p>
-      </div>
+        <div class="scenes" role="group" aria-label="Jump to a scene">
+          <button data-time="0"><span>00:00</span>Терминалы</button>
+          <button data-time="8"><span>00:08</span>Supervisor + Git</button>
+          <button data-time="18"><span>00:18</span>Инструменты</button>
+        </div>
+      </figure>
     </div>
-
-    <!-- 3. Providers -->
+  </section>
+  <section class="story" id="sessions">
+    <div class="story-copy wrap">
+      <div class="eyebrow"><svg class="ico"><use href="#terminal"/></svg> CLI-сессии</div>
+      <h2>Терминалы.<br><span>На одном холсте.</span></h2>
+      <p>Запустите Codex и Claude Code рядом. Отправляйте один запрос обоим и следите за их работой, кодом и результатами тестов.</p>
+      <button class="jump" data-time="0"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:00</button>
+    </div>
+    <figure class="stack">
+      <button class="plane back" data-still="cli" aria-label="Enlarge CLI sessions"><img src="v2/media/cli.webp?v=8" loading="lazy" width="2880" height="1800" alt="Two live terminal views above a TypeScript editor and shell."></button>
+      <div class="foreground">
+        <button class="plane near" data-still="workspace" aria-label="Enlarge full workspace">
+          <img src="v2/media/workspace.webp?v=8" width="2880" height="1800" loading="lazy" alt="The native VibeVizor workspace with activity bars, tiled terminals and a review request.">
+          <video data-preview="v2/media/sessions-preview.mp4?v=8" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </div>
+      <figcaption><button data-still="workspace">Открыть рабочее пространство <svg class="ico"><use href="#expand"/></svg></button></figcaption>
+    </figure>
+  </section>
+  <section class="story flipped" id="supervisor">
+    <div class="story-copy wrap">
+      <div class="eyebrow"><img src="v2/media/mark.svg?v=2" alt=""> Supervisor <small>Эксперимент</small></div>
+      <h2>Задайте цель.<br><span>Следите за ходом.</span></h2>
+      <p>Опишите задачу VibeVizor. Следите за параллельной работой и ветками Git. Выбирайте, когда запросить независимое ревью.</p>
+      <button class="jump" data-time="8"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:08</button>
+    </div>
+    <figure class="stack">
+      <button class="plane back" data-still="review" aria-label="Enlarge review request"><img src="v2/media/review.webp?v=8" loading="lazy" width="2880" height="1800" alt="Supervisor requesting approval for a review."></button>
+      <div class="foreground">
+        <button class="plane near" data-still="sprint" aria-label="Enlarge the four worker sessions">
+          <img src="v2/media/sprint.webp?v=8" loading="lazy" width="2880" height="1800" alt="Four structured sessions working on the Orbit sprint next to their task timeline.">
+          <video data-preview="v2/media/supervisor-preview.mp4?v=7" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </div>
+      <figcaption>
+        <button data-still="progress">Два агента <svg class="ico"><use href="#expand"/></svg></button><i></i>
+        <button data-still="sprint">Четыре агента <svg class="ico"><use href="#expand"/></svg></button><i></i>
+        <button data-still="review">Ревью <svg class="ico"><use href="#expand"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="tools" class="tools" aria-labelledby="tools-title">
     <div class="wrap">
-      <div class="providers">
-        <div class="row">
-          <span class="label"><span class="ru">Готовы из коробки</span><span class="en">Ready out of the box</span></span>
-          <span><b style="background:var(--codex)"></b>Codex</span>
-          <span><b style="background:var(--claude)"></b>Claude Code</span>
-          <span><b style="background:var(--copilot)"></b>GitHub Copilot CLI</span>
-          <span><b style="background:var(--pi)"></b>Pi</span>
-          <span><b style="background:var(--hermes)"></b>Hermes</span>
-          <span><b style="background:var(--vv-muted)"></b><span class="ru">и ваш CLI</span><span class="en">and your own CLI</span></span>
-        </div>
+      <div class="eyebrow"><svg class="ico"><use href="#panes"/></svg> Инструменты</div>
+      <h2 id="tools-title">От файла <span>до браузера.</span></h2>
+      <button class="jump" data-time="18"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:18</button>
+      <div role="tablist" aria-label="Explore the workspace" class="tool-tabs">
+        <button role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="true" tabindex="0">Обзор</button>
+        <button role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1">Файлы</button>
+        <button role="tab" id="tab-lookup" aria-controls="panel-lookup" aria-selected="false" tabindex="-1">Быстрый поиск</button>
+        <button role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="false" tabindex="-1">Редактор</button>
+        <button role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false" tabindex="-1">Браузер</button>
+        <button role="tab" id="tab-notebook" aria-controls="panel-notebook" aria-selected="false" tabindex="-1">Заметки</button>
       </div>
-    </div>
-  </div>
-
-  <!-- 4. Overview -->
-  <section id="overview" class="wrap">
-    <h2><span class="ru">Всё вокруг агентов — в одном окне.</span><span class="en">Everything around your agents, in one window.</span></h2>
-    <p class="sub"><span class="ru">VibeVizor запускает настоящие CLI, а не заменяет их своим чатом, и собирает вокруг них то, чего не хватает во вкладках терминала.</span><span class="en">VibeVizor runs the real CLIs instead of replacing them with its own chat, and builds around them what terminal tabs lack.</span></p>
-    <div class="grid g4">
-      <div class="tile"><h3><span class="ru">Холст и раскладки</span><span class="en">Canvas and layouts</span></h3><p><span class="ru">Окна двигаются и примагничиваются, пять раскладок, именованные workspaces.</span><span class="en">Windows move and snap together, five layouts, named workspaces.</span></p></div>
-      <div class="tile"><h3><span class="ru">Сессии переживают перезапуск</span><span class="en">Sessions survive a restart</span></h3><p><span class="ru">Агенты работают в tmux внутри приложения и продолжают после выхода.</span><span class="en">Agents run in tmux inside the app and carry on after you quit.</span></p></div>
-      <div class="tile"><h3><span class="ru">Терминал для агентов</span><span class="en">A terminal for agents</span></h3><p><span class="ru">Статусы Working и Done, таймлайн, кликабельные пути, один запрос нескольким агентам.</span><span class="en">Working and Done states, a timeline, clickable paths, one prompt to several agents.</span></p></div>
-      <div class="tile"><h3><span class="ru">Редактор и Git-клиент</span><span class="en">Editor and Git client</span></h3><p><span class="ru">Quick Open, diff, построчный staging, ветки, stash, конфликты и worktrees.</span><span class="en">Quick Open, diffs, line-level staging, branches, stash, conflicts and worktrees.</span></p></div>
-      <div class="tile"><h3><span class="ru">Панели рядом</span><span class="en">Panels alongside</span></h3><p><span class="ru">Браузер, файлы, заметки и тикеты Notion или Jira без отдельных окон.</span><span class="en">A browser, files, notes and Notion or Jira tickets without extra windows.</span></p></div>
-      <div class="tile exp"><h3>VibeVizor <span class="badge"><span class="ru">Эксперимент</span><span class="en">Experimental</span></span></h3><p><span class="ru">Координатор: план, исполнители и независимое ревью точного коммита.</span><span class="en">The coordinator: a plan, executors and an independent review of the exact commit.</span></p></div>
-      <div class="tile"><h3>Browser MCP</h3><p><span class="ru">Опциональное управление встроенным браузером для внешних AI-клиентов в одном проекте.</span><span class="en">Optional control of the built-in browser for outside AI clients in one project.</span></p></div>
-      <div class="tile"><h3><span class="ru">Нативная поставка</span><span class="en">Native delivery</span></h3><p><span class="ru">Apple Silicon, macOS 14+, tmux внутри, подпись Apple и обновления Sparkle.</span><span class="en">Apple Silicon, macOS 14+, bundled tmux, Apple signing and Sparkle updates.</span></p></div>
-    </div>
-  </section>
-
-  <!-- 5. Terminal -->
-  <section id="terminal" class="wrap">
-    <h2><span class="ru">Терминал, который понимает агентов.</span><span class="en">A terminal that understands agents.</span></h2>
-    <p class="sub"><span class="ru">Каждое окно — настоящий терминал с true color и вашим шрифтом.</span><span class="en">Every window is a real terminal with true color and your font.</span></p>
-    <div class="shot vis-term" role="img" aria-label="Three agent windows with Working, Done and Idle states above the activity timeline">
-      <div class="cards3">
-        <div class="card"><div class="card-h"><span class="n">#1</span> Codex · acme-web <span class="pill work">Working</span></div>
-<div class="term"><span class="d">•</span> Running npm test
-  <span class="y">2 failed</span>, 38 passed
-<span class="d">•</span> Fixing <span class="u">limiter.test.ts:57</span>
-<span class="d">•</span> Re-running npm test</div></div>
-        <div class="card"><div class="card-h"><span class="n">#2</span> Claude Code · acme-web <span class="pill done">Done</span></div>
-<div class="term"><span class="g">⏺</span> Update(<span class="u">src/nav.tsx:42</span>)
-  <span class="d">⎿</span> Updated <span class="g">+6</span> <span class="y">−1</span>
-<span class="g">⏺</span> Bash(npm test)
-  <span class="d">⎿</span> 40 passed</div></div>
-        <div class="card"><div class="card-h"><span class="n">#4</span> Pi · acme-api <span class="pill idle">Idle</span></div>
-<div class="term"><span class="d">›</span> Summarize open TODOs in src/
-  14 TODOs in 9 files, grouped
-  by owner in <span class="u">TODO.md</span>
-<span class="d">›</span> _</div></div>
+      <div role="tabpanel" id="panel-studio" aria-labelledby="tab-studio">
+        <p>Дерево проекта, код, тесты и браузер в одном окне.</p>
+        <button class="tool-screen" data-still="studio" aria-label="Enlarge overview screenshot">
+          <img src="v2/media/studio.webp" loading="lazy" width="2880" height="1800" alt="Orbit with a file tree, two TypeScript editors and the player open in the built-in browser.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
       </div>
-      <div class="timeline">
-        <div class="tl-h"><b>Timeline</b><span>1 h</span></div>
-        <div class="lane"><span>#1 Codex</span><span class="track"><i style="left:4%;width:22%;background:var(--codex)"></i><i style="left:34%;width:30%;background:var(--codex)"></i><i style="left:78%;width:22%;background:var(--codex)"></i></span><span class="tot">44 min</span></div>
-        <div class="lane"><span>#2 Claude Code</span><span class="track"><i style="left:12%;width:18%;background:var(--claude)"></i><i style="left:52%;width:24%;background:var(--claude)"></i></span><span class="tot">25 min</span></div>
-        <div class="lane"><span>#4 Pi</span><span class="track"><i style="left:66%;width:9%;background:var(--pi)"></i></span><span class="tot">5 min</span></div>
-        <div class="ticks"><span></span><span><i>−60</i><i>−45</i><i>−30</i><i>−15</i><i>now</i></span><span></span></div>
+      <div role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden>
+        <p>Просматривайте файлы и обложки прямо в дереве проекта.</p>
+        <button class="tool-screen" data-still="files" aria-label="Enlarge files screenshot">
+          <img src="v2/media/files.webp" loading="lazy" width="2880" height="1800" alt="The file browser with rain.png selected and its cover art in the preview pane.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
       </div>
-    </div>
-    <div class="grid g3 visual">
-      <div class="tile"><h3><span class="ru">Кто работает, а кто закончил</span><span class="en">Who is working, who has finished</span></h3><p><span class="ru">Working, Idle или Done по экрану агента. Это наблюдение за активностью, а не проверка результата.</span><span class="en">Working, Idle or Done from the agent’s screen. It observes activity; it does not verify the result.</span></p></div>
-      <div class="tile"><h3><span class="ru">Таймлайн активности</span><span class="en">Activity timeline</span></h3><p><span class="ru">Окна от 5 минут до 24 часов, суммарное время; история локальна и переживает перезапуск.</span><span class="en">Ranges from 5 minutes to 24 hours with total time; stored locally, survives a restart.</span></p></div>
-      <div class="tile"><h3><span class="ru">Пути кликабельны</span><span class="en">Clickable paths</span></h3><p><span class="ru">Путь, <code>file://</code> или OSC 8 открывается в редакторе на нужной строке и колонке.</span><span class="en">A path, <code>file://</code> or OSC 8 link opens in the editor at the right line and column.</span></p></div>
-      <div class="tile"><h3><span class="ru">Один запрос — нескольким</span><span class="en">One prompt, several agents</span></h3><p><span class="ru">⌘-щелчок выбирает адресатов; история до 100 запросов, повтор по ↑ и ↓.</span><span class="en">⌘-click picks recipients; up to 100 prompts in history, recall with ↑ and ↓.</span></p></div>
-      <div class="tile"><h3><span class="ru">Картинки перетаскиванием</span><span class="en">Drop images in</span></h3><p><span class="ru">Изображения из Finder становятся путями в кавычках.</span><span class="en">Images from Finder become quoted paths.</span></p></div>
-      <div class="tile"><h3><span class="ru">Строка пути и экспорт чата</span><span class="en">Path bar and chat export</span></h3><p><span class="ru">Копирование пути, терминал рядом; чат Codex, Claude Code и Copilot CLI — в редактор.</span><span class="en">Copy the path, open a terminal there; Codex, Claude Code and Copilot CLI chats into the editor.</span></p></div>
-    </div>
-  </section>
-
-  <!-- 6. Persistence -->
-  <section id="persist" class="wrap">
-    <div class="split">
-      <div>
-        <h2><span class="ru">Закройте приложение. Агенты продолжат работу.</span><span class="en">Quit the app. The agents keep working.</span></h2>
-        <ul class="facts">
-          <li><span class="ru">Агентские CLI работают во встроенном tmux; при следующем запуске карточки подключаются к ним снова.</span><span class="en">Agent CLIs run in the bundled tmux; on the next launch the cards reattach to them.</span></li>
-          <li><span class="ru">Раскладка, имена, цвета и workspaces восстанавливаются.</span><span class="en">Layout, names, colours and workspaces are restored.</span></li>
-          <li><span class="ru">Обычный Terminal после перезапуска открывает новый login shell.</span><span class="en">A plain Terminal starts a new login shell after a restart.</span></li>
-        </ul>
+      <div role="tabpanel" id="panel-lookup" aria-labelledby="tab-lookup" hidden>
+        <p>Введите часть имени или пути, чтобы перейти к коду или тестам.</p>
+        <button class="tool-screen" data-still="lookup" aria-label="Enlarge quick open screenshot">
+          <img src="v2/media/lookup.webp" loading="lazy" width="2880" height="1800" alt="Quick Open finds src/search.ts and tests/search.test.ts for the query “search”.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
       </div>
-      <div class="vis-persist" role="img" aria-label="Quit, agents keep running in tmux, the cards reattach on the next launch">
-        <div>
-          <div class="shot closed"><div class="shot-h"><span class="lights"><i></i><i></i><i></i></span>acme-web — VibeVizor</div>
-            <div class="mini">
-              <div class="card"><div class="card-h">#1 Codex <span class="pill work">Working</span></div><div class="term"><span class="d">•</span> Running npm test</div></div>
-              <div class="card"><div class="card-h">#2 Claude Code <span class="pill work">Working</span></div><div class="term"><span class="g">⏺</span> Bash(npm run build)</div></div>
-            </div></div>
-          <div class="vp-cap"><b>01 · ⌘Q</b><span class="ru">Вы закрыли приложение</span><span class="en">You quit the app</span></div>
-        </div>
-        <div>
-          <div class="shot"><div class="shot-h"><strong>tmux</strong></div>
-            <div class="tmux"><div>codex <span class="g">running</span></div><div>claude <span class="g">running</span></div></div></div>
-          <div class="vp-cap"><b>02 · tmux</b><span class="ru">Агенты работают дальше</span><span class="en">The agents keep going</span></div>
-        </div>
-        <div>
-          <div class="shot"><div class="shot-h"><span class="lights"><i></i><i></i><i></i></span>acme-web — VibeVizor</div>
-            <div class="mini">
-              <div class="card"><div class="card-h">#1 Codex <span class="pill done">Done</span></div><div class="term">  <span class="g">✓ 40 passed</span></div></div>
-              <div class="card"><div class="card-h">#2 Claude Code <span class="pill work">Working</span></div><div class="term"><span class="g">⏺</span> Bash(npm run build)</div></div>
-            </div></div>
-          <div class="vp-cap"><b>03 · <span class="ru">запуск</span><span class="en">launch</span></b><span class="ru">Карточки подключились снова</span><span class="en">The cards reattach</span></div>
-        </div>
+      <div role="tabpanel" id="panel-editor" aria-labelledby="tab-editor" hidden>
+        <p>Редактируйте функцию поиска рядом с её тестами.</p>
+        <button class="tool-screen" data-still="editor" aria-label="Enlarge editor screenshot">
+          <img src="v2/media/editor.webp" loading="lazy" width="2880" height="1800" alt="Two native text editors show the search function and tests for a title, an artist and a blank query.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-browser" aria-labelledby="tab-browser" hidden>
+        <p>Откройте локальную страницу рядом с кодом. Здесь поиск по Nova находит трек Rain.</p>
+        <button class="tool-screen" data-still="browser" aria-label="Enlarge browser screenshot">
+          <img src="v2/media/browser.webp" loading="lazy" width="2880" height="1800" alt="A local Orbit page in the built-in browser shows the track Rain by Nova next to search.ts.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-notebook" aria-labelledby="tab-notebook" hidden>
+        <p>Храните список задач в проекте или переключайтесь на общие заметки и заметки рабочего пространства.</p>
+        <button class="tool-screen" data-still="notebook" aria-label="Enlarge notes screenshot">
+          <img src="v2/media/notebook.webp" loading="lazy" width="2880" height="1800" alt="The Project tab in Notes holds the search checklist and the next step for Orbit.">
+          <span><svg class="ico"><use href="#expand"/></svg></span>
+        </button>
       </div>
     </div>
   </section>
-
-  <!-- 7. Layouts -->
-  <section id="layouts" class="wrap">
-    <h2><span class="ru">Порядок на холсте — одним щелчком.</span><span class="en">A tidy canvas in one click.</span></h2>
-    <p class="sub"><span class="ru">Пять раскладок для текущего холста; окна можно и дальше двигать и примагничивать вручную.</span><span class="en">Five arrangements for the current canvas; windows still move and snap by hand afterwards.</span></p>
-    <div class="layouts">
-      <div><div class="lay" style="grid-template-columns:1fr 1fr"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i></i></div><div class="lay-cap"><span><span class="ru">Сетка</span><span class="en">Tile</span></span><kbd>⌃⌥1</kbd></div></div>
-      <div><div class="lay" style="grid-template-columns:1fr 1fr 1fr"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="lay-cap"><span><span class="ru">Колонки</span><span class="en">Columns</span></span><kbd>⌃⌥2</kbd></div></div>
-      <div><div class="lay" style="grid-template-rows:1fr 1fr 1fr"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="lay-cap"><span><span class="ru">Строки</span><span class="en">Rows</span></span><kbd>⌃⌥3</kbd></div></div>
-      <div><div class="lay" style="grid-template-columns:1.618fr 1fr;grid-template-rows:1fr 1fr"><i class="c1" style="grid-row:span 2"></i><i class="c2"></i><i class="c3"></i></div><div class="lay-cap"><span><span class="ru">Золотое сечение</span><span class="en">Golden</span></span><kbd>⌃⌥4</kbd></div></div>
-      <div><div class="lay" style="position:relative;display:block"><i class="c1" style="position:absolute;inset:7px 34% 30% 7px"></i><i class="c2" style="position:absolute;inset:18% 20% 18% 20%"></i><i class="c3" style="position:absolute;inset:30% 7px 7px 34%"></i></div><div class="lay-cap"><span><span class="ru">Каскад</span><span class="en">Cascade</span></span><kbd>⌃⌥5</kbd></div></div>
+  <section id="faq" class="faq wrap">
+    <h2>Частые вопросы.</h2>
+    <div class="questions">
+      <details><summary>Каких агентов можно использовать?</summary><p>Есть настройки для Codex, Claude Code, GitHub Copilot CLI, Hermes и Pi. Можно добавить свой CLI или открыть оболочку. Установите каждый инструмент отдельно и войдите в учётную запись.</p></details>
+      <details><summary>Чем сессии отличаются от Supervisor?</summary><p>В терминале вы работаете с CLI напрямую. Экспериментальный Supervisor может разбить цель на задачи, назначить исполнителей и запросить независимое ревью. Доступные действия зависят от провайдера и разрешений.</p></details>
+      <details><summary>Что произойдёт при выходе?</summary><p>Сессии CLI во встроенном tmux могут продолжить работу и подключиться снова при запуске приложения. У обычных оболочек другой жизненный цикл. Программно управляемые агенты завершают работу, а их задачи приостанавливаются.</p></details>
+      <details><summary>VibeVizor бесплатен?</summary><p>Да. Подписки и использование сервисов ИИ оплачиваются отдельно. Нужен Mac с Apple silicon и macOS 14 или новее.</p></details>
     </div>
   </section>
-
-  <!-- 8. Editor & Git -->
-  <section id="git" class="wrap">
-    <div class="split">
-      <div>
-        <h2><span class="ru">Редактор и Git — рядом с&nbsp;агентом.</span><span class="en">Editor and Git, next to the agent.</span></h2>
-        <p class="sub"><span class="ru">Проверяйте изменения агента, не выходя из рабочего пространства.</span><span class="en">Review an agent’s changes without leaving the workspace.</span></p>
-        <ul class="facts">
-          <li><span class="ru">Quick Open, явное сохранение и предупреждение о внешнем изменении файла.</span><span class="en">Quick Open, explicit save and external-change detection.</span></li>
-          <li><span class="ru">История и граф, diff и blame, построчный staging, коммиты и amend.</span><span class="en">History and graph, diff and blame, line-level staging, commits and amend.</span></li>
-          <li><span class="ru">Ветки, теги, remote, stash, конфликты, worktrees и сравнение с baseline.</span><span class="en">Branches, tags, remotes, stash, conflicts, worktrees and baseline comparison.</span></li>
-        </ul>
-      </div>
-      <div class="shot vis-git" role="img" aria-label="Git panel: changed files and a diff with selected lines to stage">
-        <div class="shot-h"><span class="lights"><i></i><i></i><i></i></span><strong>Git</strong> · acme-web · rate-limit</div>
-        <div class="body">
-          <div class="files">
-            <div class="grp">Changes</div>
-            <div class="f on"><em class="M">M</em>src/api/search.ts<span class="ct">+24 −3</span></div>
-            <div class="f"><em class="A">A</em>src/lib/limiter.ts<span class="ct">+31</span></div>
-            <div class="f"><em class="M">M</em>limiter.test.ts<span class="ct">+8 −2</span></div>
-            <div class="grp">Staged</div>
-            <div class="f"><em class="M">M</em>package.json<span class="ct">+1</span></div>
-          </div>
-          <div class="diff">
-            <div class="hunk"><span>@@ -12,7 +12,12 @@ export async function search</span><span class="ubtn">Stage lines</span></div>
-            <div class="ln"><span></span><span>12</span><span>  const q = parseQuery(req)</span></div>
-            <div class="ln del"><span></span><span>13</span><span>- const results = await index.find(q)</span></div>
-            <div class="ln add sel"><span></span><span>13</span><span>+ const ip = clientAddress(req)</span></div>
-            <div class="ln add sel"><span></span><span>14</span><span>+ if (!limiter.take(ip)) {</span></div>
-            <div class="ln add sel"><span></span><span>15</span><span>+   return tooManyRequests(res)</span></div>
-            <div class="ln add sel"><span></span><span>16</span><span>+ }</span></div>
-            <div class="ln add"><span></span><span>17</span><span>+ const results = await index.find(q)</span></div>
-            <div class="ln"><span></span><span>18</span><span>  return res.json(results)</span></div>
-            <div class="hunk"><span>@@ -40,3 +45,4 @@</span><span></span></div>
-            <div class="ln"><span></span><span>45</span><span>  export const config = {</span></div>
-            <div class="ln add"><span></span><span>46</span><span>+   rateLimit: { perMinute: 20 },</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Panels -->
-  <section id="panels" class="wrap">
-    <h2><span class="ru">Браузер, файлы, заметки и тикеты — рядом.</span><span class="en">Browser, files, notes and tickets alongside.</span></h2>
-    <div class="shot vis-panels" role="img" aria-label="The canvas with a side panel showing the Files tab">
-      <div class="body">
-        <div class="canvas">
-          <div class="card"><div class="card-h"><span class="n">#1</span> Codex · acme-web <span class="pill work">Working</span></div>
-<div class="term"><span class="d">•</span> Reading <span class="u">src/api/search.ts</span>
-<span class="g">✓</span> Edited <span class="u">limiter.ts</span> <span class="g">+31</span>
-<span class="d">•</span> Running npm test</div><div class="path">~/dev/acme-web · rate-limit</div></div>
-          <div class="card"><div class="card-h"><span class="n">#2</span> Claude Code · acme-web <span class="pill done">Done</span></div>
-<div class="term"><span class="g">⏺</span> Update(<span class="u">src/nav.tsx:42</span>)
-  <span class="d">⎿</span> Updated <span class="g">+6</span> <span class="y">−1</span></div><div class="path">~/dev/acme-web-nav · sticky-nav</div></div>
-        </div>
-        <div class="side">
-          <div class="tabs"><span>Browser</span><span class="on">Files</span><span>Notes</span><span>Tickets</span></div>
-          <div class="tree">
-            <div class="dir">▾ acme-web</div>
-            <div class="ind dir">▾ src</div>
-            <div class="ind2 dir">▾ api</div>
-            <div class="ind2" style="padding-left:46px">search.ts <em class="M">M</em></div>
-            <div class="ind2 dir">▾ lib</div>
-            <div class="ind2" style="padding-left:46px">limiter.ts <em class="A">A</em></div>
-            <div class="ind2">nav.tsx</div>
-            <div class="ind">package.json <em class="M">M</em></div>
-            <div class="ind">README.md</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="grid g4 visual">
-      <div class="tile"><h3><span class="ru">Браузер</span><span class="en">Browser</span></h3><p><span class="ru">Вкладки, адресная строка и сохранённые входы справа от холста. Без расширений и менеджера паролей.</span><span class="en">Tabs, an address bar and saved sign-ins to the right of the canvas. No extensions or password manager.</span></p></div>
-      <div class="tile"><h3><span class="ru">Файлы</span><span class="en">Files</span></h3><p><span class="ru">Дерево папки проекта, Git-значки, превью. Только просмотр.</span><span class="en">The project folder tree, Git badges and previews. View only.</span></p></div>
-      <div class="tile"><h3><span class="ru">Заметки</span><span class="en">Notes</span></h3><p><span class="ru">Глобальные, workspace- и проектные заметки в текстовых файлах.</span><span class="en">Global, workspace and project notes in plain text files.</span></p></div>
-      <div class="tile"><h3><span class="ru">Тикеты</span><span class="en">Tickets</span></h3><p><span class="ru">База Notion или Jira Cloud: спринт и бэклог рядом с кодом.</span><span class="en">A Notion database or Jira Cloud: the sprint and backlog next to the code.</span></p></div>
-    </div>
-  </section>
-
-  <!-- Brand motif, repeated once mid-page before the coordinator -->
-  <div class="motif wrap" aria-hidden="true"><img class="brand-mark" src="assets/vibevizor-mark-white.png" alt=""></div>
-
-  <!-- 10. Coordinator (experimental) -->
-  <section id="coordinator" class="wrap" style="margin-top:72px">
-    <div class="split even">
-      <div>
-        <h2><span class="ru">Координатор VibeVizor: план, исполнители, независимое ревью.</span><span class="en">The VibeVizor coordinator: a plan, executors, an independent review.</span> <span class="badge"><span class="ru">Эксперимент</span><span class="en">Experimental</span></span></h2>
-        <p class="sub"><span class="ru">Опишите цель в чате VibeVizor — он предложит план из этапов. Вы подтверждаете запуск, исполнители работают в выбранном режиме, а изменения кода проходят независимое ревью точного коммита.</span><span class="en">Describe a goal in the VibeVizor chat and it proposes a plan of stages. You approve the start, executors use the chosen execution mode, and code changes receive independent review at the exact commit.</span></p>
-        <p class="note"><span class="ru">Экспериментальная возможность опубликованной версии. Включена по умолчанию; выключается в Settings → VibeVizor.</span><span class="en">An experimental capability of the published version. On by default; turn it off in Settings → VibeVizor.</span></p>
-      </div>
-      <div class="shot vis-plan" role="img" aria-label="VibeVizor panel with a proposed plan of three stages waiting for approval">
-        <div class="vv-h" style="height:34px;background:var(--app-canvas-2)">✦ VibeVizor <span class="x">⌄</span></div>
-        <div class="plan">
-          <div class="plan-h"><span>Plan v1 · Checkout flow</span><span class="st p">Proposed</span></div>
-          <div class="stage-row"><div class="t"><span>Stage 1</span><span>3 criteria</span></div><div>Extract the payment form</div><div class="w"><b style="background:var(--codex)"></b>Codex · Worktree</div></div>
-          <div class="stage-row"><div class="t"><span>Stage 2 · parallel</span><span>2 criteria</span></div><div>Validate the address step</div><div class="w"><b style="background:var(--claude)"></b>Claude Code · Worktree</div></div>
-          <div class="stage-row"><div class="t"><span>Stage 3</span><span>2 criteria</span></div><div>Remove the legacy cart page</div><div class="w"><b style="background:var(--copilot)"></b>GitHub Copilot CLI · Worktree</div></div>
-          <div class="foot"><span>Review: Claude Code</span><span class="ubtn">Review &amp; start…</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="steps">
-      <div class="step"><h3><span class="ru">Цель</span><span class="en">Goal</span></h3><p><span class="ru">Опишите задачу в чате или командой /plan.</span><span class="en">Describe the task in the chat or with the /plan command.</span></p></div>
-      <div class="step"><h3><span class="ru">План</span><span class="en">Plan</span></h3><p><span class="ru">Этапы, критерии, роли, CLI и зависимости видны до запуска.</span><span class="en">Stages, criteria, roles, CLIs and dependencies are visible before anything starts.</span></p></div>
-      <div class="step"><h3><span class="ru">Одобрение</span><span class="en">Approval</span></h3><p><span class="ru">Ничего не запускается без вашего подтверждения; одобренный план заморожен.</span><span class="en">Nothing starts without your confirmation, and an approved plan is frozen.</span></p></div>
-      <div class="step"><h3><span class="ru">Исполнение</span><span class="en">Execution</span></h3><p><span class="ru">Исполнитель работает в одобренном месте: Auto, Worktree, Here, Task branches или No checkout.</span><span class="en">The executor uses the approved location: Auto, Worktree, Here, Task branches or No checkout.</span></p></div>
-      <div class="step"><h3><span class="ru">Ревью и Verified</span><span class="en">Review and Verified</span></h3><p><span class="ru">Отдельный ревьюер проверяет именно этот коммит. До трёх циклов исправлений, затем он зовёт вас.</span><span class="en">A separate reviewer checks exactly that commit. Up to three fix cycles, then it calls you.</span></p></div>
-    </div>
-  </section>
-
-  <!-- 11. Automation -->
-  <section id="automation" class="wrap">
-    <div class="split">
-      <div>
-        <h2><span class="ru">Локальная автоматизация для внешних AI-клиентов.</span><span class="en">Local automation for outside AI clients.</span></h2>
-        <ul class="facts">
-          <li><span class="ru">Browser MCP выключен по умолчанию. Включается в Settings → Automation → Browser MCP для одного проекта; JavaScript в страницах — отдельное разрешение.</span><span class="en">Browser MCP is off by default. Turn it on in Settings → Automation → Browser MCP for one project; JavaScript in pages is a separate permission.</span></li>
-          <li><span class="ru">Только 127.0.0.1 и свежий токен; мост <code>agentrelay-mcp</code> уже внутри приложения. Имя MCP-сервера: <code>agentrelay</code>.</span><span class="en">Local only, on 127.0.0.1 with a fresh token; the <code>agentrelay-mcp</code> bridge is bundled. MCP server name: <code>agentrelay</code>.</span></li>
-          <li><span class="ru">Клиент открывает и читает страницы, делает скриншоты, кликает и печатает; Stop в панели браузера сразу забирает управление. Сессии агентов через MCP не создаются и не читаются.</span><span class="en">A client opens and reads pages, takes screenshots, clicks and types; Stop in the browser panel takes control back at once. MCP does not create or read agent sessions.</span></li>
-        </ul>
-      </div>
-      <div class="shot vis-code" role="img" aria-label="Copied MCP client configuration for the bundled agentrelay-mcp bridge">
-        <div class="shot-h"><span class="lights"><i></i><i></i><i></i></span><strong>MCP configuration</strong><span class="sp" style="flex:1"></span><span>Settings → Automation</span></div>
-<pre><span class="d">// Paste into your client’s MCP server settings.</span>
-{
-  <span class="k">"mcpServers"</span>: {
-    <span class="k">"agentrelay"</span>: {
-      <span class="k">"command"</span>: <span class="s">"/Applications/…/Contents/MacOS/agentrelay-mcp"</span>
-    }
-  }
-}</pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12. Details -->
-  <section id="details" class="wrap">
-    <h2><span class="ru">Мелочи, которые экономят время.</span><span class="en">Small things that save time.</span></h2>
-    <div class="grid g3">
-      <div class="tile"><h3><span class="ru">Имена и цвета</span><span class="en">Names and colours</span></h3><p><span class="ru">Переименование двойным щелчком и свои цвета сессий.</span><span class="en">Rename with a double-click; custom session colours.</span></p></div>
-      <div class="tile"><h3><span class="ru">Внешний вид</span><span class="en">Appearance</span></h3><p><span class="ru">Системная, светлая и тёмная темы; палитры VibeVizor, Graphite, Midnight, Forest, Ember.</span><span class="en">System, light and dark; VibeVizor, Graphite, Midnight, Forest and Ember palettes.</span></p></div>
-      <div class="tile"><h3><span class="ru">Обновления</span><span class="en">Updates</span></h3><p><span class="ru">Проверяет и предлагает подписанное обновление; тихая установка выключена.</span><span class="en">Checks for and offers signed updates; silent install is off.</span></p></div>
-    </div>
-  </section>
-
-  <!-- 13. Keyboard -->
-  <section id="keys" class="wrap">
-    <h2><span class="ru">Всё с клавиатуры.</span><span class="en">All from the keyboard.</span></h2>
-    <div class="kbd-list">
-      <div><span class="ru">Новая сессия</span><span class="en">New session</span><kbd>⌘N</kbd></div>
-      <div>Quick Open<kbd>⌘P</kbd></div>
-      <div><span class="ru">Карточка 1–9</span><span class="en">Card 1–9</span><kbd>⌘1…⌘9</kbd></div>
-      <div><span class="ru">Git-панель</span><span class="en">Git panel</span><kbd>⇧⌘G</kbd></div>
-      <div><span class="ru">Таймлайн</span><span class="en">Timeline</span><kbd>⇧⌘T</kbd></div>
-      <div><span class="ru">Раскладки</span><span class="en">Layouts</span><kbd>⌃⌥1…5</kbd></div>
-    </div>
-  </section>
-
-  <!-- 14. Install -->
-  <section id="install" class="wrap install">
-    <h2><span class="ru">Три шага до первого агента.</span><span class="en">Three steps to your first agent.</span></h2>
-    <div class="grid g3">
-      <div class="tile"><h3><span class="ru">Скачайте архив</span><span class="en">Download the archive</span></h3><p><span class="ru">Подписанный и нотаризованный ZIP для Apple Silicon.</span><span class="en">A signed, notarized ZIP for Apple Silicon.</span></p></div>
-      <div class="tile"><h3><span class="ru">Перенесите в «Программы»</span><span class="en">Move it to Applications</span></h3><p><span class="ru">Дальше VibeVizor обновляется через Sparkle.</span><span class="en">From then on VibeVizor updates through Sparkle.</span></p></div>
-      <div class="tile"><h3><span class="ru">Выберите папку и агента</span><span class="en">Pick a folder and an agent</span></h3><p><span class="ru">CLI устанавливаются отдельно; VibeVizor запускает уже установленные.</span><span class="en">CLIs are installed separately; VibeVizor runs the ones you have.</span></p></div>
-    </div>
-    <div class="cta-end">
-      <a class="btn btn-primary" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg><span class="ru">Скачать для macOS</span><span class="en">Download for macOS</span></a>
-      <div class="meta">
-        <span class="mono">macOS · ZIP</span> · <span class="ru">macOS 14 и новее · Apple Silicon (arm64) · бесплатно</span><span class="en">macOS 14 or later · Apple Silicon (arm64) · free</span><br>
-        <span class="release" data-release-summary></span>
-      </div>
-    </div>
+  <section class="outro" id="download-app">
+    <img src="v2/media/app.png" width="124" height="124" loading="lazy" alt="">
+    <h2>Соберите агентов вместе.</h2>
+    <p>Распакуйте архив, перенесите VibeVizor в «Программы»,<br> затем выберите папку проекта и установленный CLI.</p>
+    <a class="button primary" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Скачать для Mac</a>
+    <p class="compat">Бесплатно <i></i> macOS 14+ <i></i> Apple silicon</p>
+    <!-- RELEASE_META_START -->
+            <p class="build-meta">Версия 1.1.49 · сборка 74 · опубликовано <time datetime="2026-12-16T19:05:14+01:00">16 декабря 2026, 19:05:14 CET</time></p>
+            <!-- RELEASE_META_END -->
   </section>
 </main>
-
-<footer>
-  <div class="wrap cols">
-    <div>
-      <img class="sq" src="assets/vibevizor-square-white.png" alt="VibeVizor">
-      <span class="ru">VibeVizor — рабочее пространство для ваших CLI-агентов.</span>
-      <span class="en">VibeVizor — a workspace for your CLI agents.</span>
-    </div>
-    <div>
-      <h4><span class="ru">На этой странице</span><span class="en">On this page</span></h4>
-      <span class="ru">Возможности опубликованной версии. Экспериментальные отмечены значком; невыпущенное и планы здесь не показываются.</span>
-      <span class="en">Capabilities of the published version. Experimental ones carry a badge; unreleased and planned work is not shown here.</span>
-    </div>
-    <div>
-      <h4>VibeVizor</h4>
-      <a href="https://github.com/setixela/agentrelay-download/releases/latest">GitHub Releases</a>
-      <a href="https://github.com/setixela/agentrelay-download/releases/latest"><span class="ru">Заметки к выпуску</span><span class="en">Release notes</span></a>
-      <a href="#install"><span class="ru">Установка</span><span class="en">Install</span></a>
-    </div>
-  </div>
+<footer class="wrap">
+  <a class="brand" href="#top" aria-label="VibeVizor home"><img src="v2/media/mark.svg?v=2" alt=""><img src="v2/media/wordmark.svg" alt=""></a>
+  <a href="https://github.com/setixela/agentrelay-download/releases/latest">Что нового <svg class="ico"><use href="#diagonal"/></svg></a>
+  <a href="https://github.com/setixela/agentrelay-download/issues">Обратная связь <svg class="ico"><use href="#diagonal"/></svg></a>
+  <button id="motion" aria-pressed="false">Уменьшить движение</button>
 </footer>
-
-<script>
-  (function () {
-    var root = document.documentElement;
-    function setLang(l) {
-      root.dataset.lang = l; root.lang = l;
-      document.querySelector('nav.main').setAttribute('aria-label', l === 'ru' ? 'Разделы' : 'Sections');
-      document.querySelector('.lang').setAttribute('aria-label', l === 'ru' ? 'Язык' : 'Language');
-      document.querySelector('header a.btn').setAttribute('aria-label', l === 'ru' ? 'Скачать' : 'Download');
-      document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
-      document.title = l === 'en'
-        ? 'VibeVizor — a workspace for CLI agents on macOS'
-        : 'VibeVizor — рабочее пространство для CLI-агентов на macOS';
-    }
-    document.querySelectorAll('[data-release-summary]').forEach(function (el) { el.textContent = document.querySelector('.build-meta').textContent; });
-    var q = new URLSearchParams(location.search).get('lang');
-    setLang(location.hash === '#en' || q === 'en' ? 'en' : 'ru');
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.addEventListener('click', function () { location.href = new URL(b.dataset.set === 'en' ? 'en/' : './', new URL(root.dataset.route === 'en' ? '../' : './', location.href)).href; });
-    });
-    // Desktop: the 760-px replica is shown at 1x and only scales down when the column is narrower.
-    // Mobile: the replica is restacked to the column by CSS and is not scaled.
-    var frame = document.getElementById('replica-frame');
-    var scaler = document.getElementById('replica-scale');
-    var app = scaler.firstElementChild;
-    function fit() {
-      if (window.matchMedia('(max-width: 860px)').matches) {
-        scaler.style.transform = ''; frame.style.height = ''; return;
-      }
-      var s = Math.min(1, frame.clientWidth / 760);
-      scaler.style.transform = 'scale(' + s + ')';
-      frame.style.height = (app.offsetHeight * s) + 'px';
-    }
-    window.addEventListener('resize', fit); fit();
-  })();
-</script>
-</body>
-</html>
-
-<!-- Palette provenance: DESIGN.md#palette-source-of-truth -->
+<dialog id="lightbox" aria-labelledby="still-name">
+  <div class="dialog-head"><strong id="still-name"></strong>
+    <button id="magnify" aria-pressed="false">В натуральную величину</button>
+    <a class="icon-btn" id="save-image" download aria-label="Save image" title="Save image"><svg class="ico"><use href="#download"/></svg></a>
+    <button class="icon-btn dismiss" aria-label="Close screenshot"><svg class="ico"><use href="#close"/></svg></button>
+  </div>
+  <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+</dialog>
+<noscript><style>.tools [role="tabpanel"][hidden]{display:block!important;margin-top:48px}.tool-tabs,.jump,.sound,.scenes,.playbar,footer button {display:none!important}</style></noscript>
+</body></html>
