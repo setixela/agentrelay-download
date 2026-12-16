@@ -13,10 +13,15 @@
   <link rel="icon" href="../assets/favicon-64.png" sizes="64x64" type="image/png">
   <link rel="preload" as="font" href="../v2/fonts/quicksand-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="../fonts/geologica-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../v2/style.css?v=9">
+  <link rel="preload" as="font" href="../v2/fonts/nunito-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../fonts/geologica-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../v2/style.css?v=10">
   <link rel="preload" as="image" href="../v2/media/poster.webp?v=7">
   <script defer src="../v2/motion.js"></script>
-  <script defer src="../v2/site.js?v=9"></script>
+  <script defer src="../v2/site.js?v=10"></script>
+  <link rel="stylesheet" href="../v2/explore.css?v=2">
+  <script defer src="../v2/explore.js"></script>
+  <script defer src="../v2/languages.js"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -36,17 +41,18 @@
 <a href="#main" class="skip">К содержимому</a>
 <header>
   <div class="nav wrap">
-    <a class="brand" aria-label="VibeVizor home" href="#top"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
-    <nav id="links" aria-label="Main">
-      <a href="#film">Видео</a>
+    <a class="brand" aria-label="Главная VibeVizor" href="#top"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
+    <nav id="links" aria-label="Навигация">
       <a href="#sessions">Терминалы</a>
       <a href="#supervisor">Supervisor</a>
+      <a href="#workspaces">Проекты</a>
+      <a href="#connect">Интеграции</a>
       <a href="#tools">Инструменты</a>
-      <a href="#faq">FAQ</a>
+      <a href="features.html">Возможности ↗</a>
     </nav>
     <div class="actions">
       <div class="langs"><a lang="en" href="../">EN</a><a lang="ru" href="../ru/" aria-current="page">RU</a><a lang="sr" href="../sr/">SR</a></div><a class="nav-cta" href="#download-app"><svg class="ico"><use href="#apple"/></svg>Скачать</a>
-      <button class="icon-btn menu-toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="ico"><use href="#menu"/></svg></button>
+      <button class="icon-btn menu-toggle" aria-label="Меню" aria-controls="links" aria-expanded="false"><svg class="ico"><use href="#menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -54,34 +60,34 @@
   <section class="hero" aria-labelledby="intro">
     <div class="sky" aria-hidden="true"><canvas id="aurora"></canvas></div>
     <div class="intro">
-      <h1 id="intro">Много агентов. <span>Один Mac.</span></h1>
-      <p>Запускайте CLI-сессии рядом. <span>Поставьте агентам цель и следите за результатом.</span></p>
+      <h1 id="intro">Все агенты. <span>Один Mac.</span></h1>
+      <p>Запускайте CLI-сессии рядом. <span>Дайте агентам задачу и следите за работой.</span></p>
       <div class="soundline">
         <button class="sound" id="sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Со звуком</span></button>
         <a class="spec" href="#download-app">Бесплатно для Apple silicon <svg class="ico"><use href="#diagonal"/></svg></a>
       </div>
     </div>
     <div class="film-scroll">
-      <figure class="film-stage" id="film" aria-label="VibeVizor product film">
+      <figure class="film-stage" id="film" aria-label="Видео о VibeVizor">
         <div class="screen">
           <div class="picture" id="cinema">
-            <video id="movie" playsinline muted autoplay loop preload="metadata" poster="../v2/media/poster.webp?v=7" width="1920" height="1080" aria-label="Manage CLI sessions, follow tasks in Supervisor and preview changes in the browser" controls>
+            <video id="movie" playsinline muted autoplay loop preload="metadata" poster="../v2/media/poster.webp?v=7" width="1920" height="1080" aria-label="Сессии CLI, задачи Supervisor и просмотр изменений в браузере" controls>
               <source src="../v2/media/vibevizor.mp4?v=8" type="video/mp4">
               <track kind="chapters" src="../v2/media/chapters.vtt?v=7" srclang="ru" label="English">
             </video>
             <p class="media-error" role="status" hidden>Видео остановлено. Нажмите кнопку воспроизведения.</p>
             <div class="playbar">
-              <button class="icon-btn" id="play-film" aria-label="Play film"><svg class="ico"><use href="#play"/></svg></button>
+              <button class="icon-btn" id="play-film" aria-label="Смотреть"><svg class="ico"><use href="#play"/></svg></button>
               <output id="film-time" for="seek">0:00</output>
-              <input type="range" step="0.05" min="0" max="28" value="0" aria-label="Film position" id="seek">
+              <input type="range" step="0.05" min="0" max="28" value="0" aria-label="Позиция в видео" id="seek">
               <span>0:28</span>
-              <button class="icon-btn" id="mute" aria-label="Turn sound on"><svg class="ico"><use href="#muted"/></svg></button>
-              <a class="icon-btn" href="../v2/media/vibevizor.mp4?v=8" download="VibeVizor.mp4" aria-label="Save film" title="Save film"><svg class="ico"><use href="#download"/></svg></a>
-              <button class="icon-btn" id="fullscreen" aria-label="Full screen"><svg class="ico"><use href="#expand"/></svg></button>
+              <button class="icon-btn" id="mute" aria-label="Включить звук"><svg class="ico"><use href="#muted"/></svg></button>
+              <a class="icon-btn" href="../v2/media/vibevizor.mp4?v=8" download="VibeVizor.mp4" aria-label="Скачать видео" title="Скачать видео"><svg class="ico"><use href="#download"/></svg></a>
+              <button class="icon-btn" id="fullscreen" aria-label="На весь экран"><svg class="ico"><use href="#expand"/></svg></button>
             </div>
           </div>
         </div>
-        <div class="scenes" role="group" aria-label="Jump to a scene">
+        <div class="scenes" role="group" aria-label="Перейти к сцене">
           <button data-time="0"><span>00:00</span>Терминалы</button>
           <button data-time="8"><span>00:08</span>Supervisor + Git</button>
           <button data-time="18"><span>00:18</span>Инструменты</button>
@@ -97,9 +103,9 @@
       <button class="jump" data-time="0"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:00</button>
     </div>
     <figure class="stack">
-      <button class="plane back" data-still="cli" aria-label="Enlarge CLI sessions"><img src="../v2/media/cli.webp?v=8" loading="lazy" width="2880" height="1800" alt="Two live terminal views above a TypeScript editor and shell."></button>
+      <button class="plane back" data-still="cli" aria-label="Увеличить снимок CLI-сессий"><img src="../v2/media/cli.webp?v=8" loading="lazy" width="2880" height="1800" alt="Two live terminal views above a TypeScript editor and shell."></button>
       <div class="foreground">
-        <button class="plane near" data-still="workspace" aria-label="Enlarge full workspace">
+        <button class="plane near" data-still="workspace" aria-label="Увеличить рабочее пространство">
           <img src="../v2/media/workspace.webp?v=8" width="2880" height="1800" loading="lazy" alt="The native VibeVizor workspace with activity bars, tiled terminals and a review request.">
           <video data-preview="../v2/media/sessions-preview.mp4?v=8" muted loop playsinline preload="none" aria-hidden="true"></video>
         </button>
@@ -115,9 +121,9 @@
       <button class="jump" data-time="8"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:08</button>
     </div>
     <figure class="stack">
-      <button class="plane back" data-still="review" aria-label="Enlarge review request"><img src="../v2/media/review.webp?v=8" loading="lazy" width="2880" height="1800" alt="Supervisor requesting approval for a review."></button>
+      <button class="plane back" data-still="review" aria-label="Увеличить запрос ревью"><img src="../v2/media/review.webp?v=8" loading="lazy" width="2880" height="1800" alt="Supervisor requesting approval for a review."></button>
       <div class="foreground">
-        <button class="plane near" data-still="sprint" aria-label="Enlarge the four worker sessions">
+        <button class="plane near" data-still="sprint" aria-label="Увеличить снимок четырёх сессий">
           <img src="../v2/media/sprint.webp?v=8" loading="lazy" width="2880" height="1800" alt="Four structured sessions working on the Orbit sprint next to their task timeline.">
           <video data-preview="../v2/media/supervisor-preview.mp4?v=7" muted loop playsinline preload="none" aria-hidden="true"></video>
         </button>
@@ -129,12 +135,51 @@
       </figcaption>
     </figure>
   </section>
+  <section id="workspaces" class="spaces wrap" data-picker>
+    <div>
+      <div class="eyebrow">Рабочие пространства</div>
+      <h2>Другой проект.<br><span>Всё на месте.</span></h2>
+      <p>У каждого проекта свои терминалы, редакторы и чаты. Переносите работающие сессии между пространствами или открывайте проект целиком на втором мониторе.</p>
+      <a class="discover" href="features.html#workspaces">О рабочих пространствах <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="workspace-preview">
+      <div class="windows" data-views><img width="2880" height="1800" loading="lazy" src="../v2/media/studio.webp?v=8" alt="Orbit / Web" aria-hidden="false" style="--layer:0"><img width="2880" height="1800" loading="lazy" src="../v2/media/cli.webp?v=8" alt="Orbit / CLI" aria-hidden="true" style="--layer:1"><img width="2880" height="1800" loading="lazy" src="../v2/media/sprint.webp?v=8" alt="Orbit / Core" aria-hidden="true" style="--layer:2"></div>
+      <div class="switches" role="group" aria-label="Рабочие пространства"><button aria-pressed="true" style="--tint:#95baff"><b></b>Orbit / Web<kbd>⌥⌘1</kbd></button><button aria-pressed="false" style="--tint:#b69afd"><b></b>Orbit / CLI<kbd>⌥⌘2</kbd></button><button aria-pressed="false" style="--tint:#78e5ca"><b></b>Orbit / Core<kbd>⌥⌘3</kbd></button></div>
+    </div>
+  </section>
+  <section class="connections" id="connect" data-picker>
+    <div class="wrap">
+      <div class="eyebrow">Интеграции</div>
+      <h2>От задачи <span>до пул-реквеста.</span></h2>
+      <p>Выберите Jira Cloud или Notion для рабочего пространства. Следите за изменениями в Git и передайте проверенный пул-реквест команде.</p>
+      <div class="providers" role="group" aria-label="Интеграции"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button><button aria-pressed="false" aria-controls="source-2">Git + GitHub</button></div>
+      <div data-views>
+    <div id="source-0" class="source">
+      <div class="art"><img class="wide-shot" loading="lazy" src="../v2/media/editor.webp" alt="search.ts"><img class="issues" src="../v2/media/sprint-issues.webp" loading="lazy" alt="ORB-104 · Index track titles"></div>
+      <div class="source-copy"><h3>Спринт рядом с кодом.</h3><p>Подключите Scrum-доску, выберите спринт и отфильтруйте задачи по исполнителю. Найдите ORB-104 в бэклоге, откройте рядом с кодом и подтвердите переход в Code Review.</p>
+        <a class="discover" href="features.html#jira">Возможности Jira Cloud <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div id="source-1" class="source" hidden>
+      <div class="art"><img class="wide-shot" loading="lazy" src="../v2/media/browser.webp" alt="Orbit · Rain">
+ <div class="notion" lang="en"><div>← &nbsp; Tickets <span>···</span></div><strong>Match artist names</strong>
+ <dl><dt>Status</dt><dd>● &nbsp; In progress</dd><dt>Project</dt><dd>Orbit</dd></dl>
+ <b>Description</b><p>Search for “Nova” in the library. Rain should appear even when the query is lowercase.</p><em>Open in Notion ↗</em></div></div>
+      <div class="source-copy"><h3>Доска вашего проекта.</h3><p>Подключите базу и выберите свойство для группировки карточек. Создайте страницу с ошибкой поиска, отредактируйте описание и смените статус прямо в проекте.</p>
+        <a class="discover" href="features.html#notion">Возможности Notion <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div id="source-2" class="source" hidden>
+      <div class="art"><img class="graph" loading="lazy" src="../v2/media/graph.webp" alt="Orbit · Git · search"><div class="pull" lang="en"><b>⑂ &nbsp; #42 &nbsp; Library search</b><p>search &nbsp; → &nbsp; main</p><span>✓ &nbsp; Tests passed</span></div></div>
+      <div class="source-copy"><small>Эксперимент · Supervisor</small><h3>Ревью конкретного коммита.</h3><p>Изучите граф коммитов и выберите строки для индекса. С GitHub CLI и одобренным планом Supervisor может дождаться проверки CI и перевести проверенный черновик в статус готовности к ревью.</p>
+        <a class="discover" href="features.html#github">Возможности Git и GitHub <span aria-hidden="true">↗</span></a></div>
+    </div></div>
+    </div>
+  </section>
   <section id="tools" class="tools" aria-labelledby="tools-title">
     <div class="wrap">
       <div class="eyebrow"><svg class="ico"><use href="#panes"/></svg> Инструменты</div>
       <h2 id="tools-title">От файла <span>до браузера.</span></h2>
       <button class="jump" data-time="18"><svg class="ico"><use href="#play"/></svg>Смотреть с 0:18</button>
-      <div role="tablist" aria-label="Explore the workspace" class="tool-tabs">
+      <div role="tablist" aria-label="Инструменты проекта" class="tool-tabs">
         <button role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="true" tabindex="0">Обзор</button>
         <button role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1">Файлы</button>
         <button role="tab" id="tab-lookup" aria-controls="panel-lookup" aria-selected="false" tabindex="-1">Быстрый поиск</button>
@@ -144,48 +189,52 @@
       </div>
       <div role="tabpanel" id="panel-studio" aria-labelledby="tab-studio">
         <p>Дерево проекта, код, тесты и браузер в одном окне.</p>
-        <button class="tool-screen" data-still="studio" aria-label="Enlarge overview screenshot">
+        <button class="tool-screen" data-still="studio" aria-label="Увеличить общий вид">
           <img src="../v2/media/studio.webp" loading="lazy" width="2880" height="1800" alt="Orbit with a file tree, two TypeScript editors and the player open in the built-in browser.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden>
         <p>Просматривайте файлы и обложки прямо в дереве проекта.</p>
-        <button class="tool-screen" data-still="files" aria-label="Enlarge files screenshot">
+        <button class="tool-screen" data-still="files" aria-label="Увеличить снимок файлов">
           <img src="../v2/media/files.webp" loading="lazy" width="2880" height="1800" alt="The file browser with rain.png selected and its cover art in the preview pane.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-lookup" aria-labelledby="tab-lookup" hidden>
         <p>Введите часть имени или пути, чтобы перейти к коду или тестам.</p>
-        <button class="tool-screen" data-still="lookup" aria-label="Enlarge quick open screenshot">
+        <button class="tool-screen" data-still="lookup" aria-label="Увеличить быстрый поиск">
           <img src="../v2/media/lookup.webp" loading="lazy" width="2880" height="1800" alt="Quick Open finds src/search.ts and tests/search.test.ts for the query “search”.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-editor" aria-labelledby="tab-editor" hidden>
         <p>Редактируйте функцию поиска рядом с её тестами.</p>
-        <button class="tool-screen" data-still="editor" aria-label="Enlarge editor screenshot">
+        <button class="tool-screen" data-still="editor" aria-label="Увеличить редактор">
           <img src="../v2/media/editor.webp" loading="lazy" width="2880" height="1800" alt="Two native text editors show the search function and tests for a title, an artist and a blank query.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-browser" aria-labelledby="tab-browser" hidden>
         <p>Откройте локальную страницу рядом с кодом. Здесь поиск по Nova находит трек Rain.</p>
-        <button class="tool-screen" data-still="browser" aria-label="Enlarge browser screenshot">
+        <button class="tool-screen" data-still="browser" aria-label="Увеличить браузер">
           <img src="../v2/media/browser.webp" loading="lazy" width="2880" height="1800" alt="A local Orbit page in the built-in browser shows the track Rain by Nova next to search.ts.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
       <div role="tabpanel" id="panel-notebook" aria-labelledby="tab-notebook" hidden>
         <p>Храните список задач в проекте или переключайтесь на общие заметки и заметки рабочего пространства.</p>
-        <button class="tool-screen" data-still="notebook" aria-label="Enlarge notes screenshot">
+        <button class="tool-screen" data-still="notebook" aria-label="Увеличить заметки">
           <img src="../v2/media/notebook.webp" loading="lazy" width="2880" height="1800" alt="The Project tab in Notes holds the search checklist and the next step for Orbit.">
           <span><svg class="ico"><use href="#expand"/></svg></span>
         </button>
       </div>
     </div>
   </section>
+  <section id="more" class="more wrap"><div><div class="eyebrow">VibeVizor</div>
+    <h2>За пределами терминала.</h2>
+    <a class="button primary" href="features.html">Все возможности ↗</a></div>
+    <div><a href="features.html#activity"><strong>Таймлайн активности</strong><span>Узнайте, какой терминал завершил работу, и перейдите к нему.</span><b>↗</b></a><a href="features.html#feature-voice-in-supervisor-chat"><strong>Голос</strong><span>Продиктуйте задачу на Mac и прослушайте ответ Supervisor.</span><b>↗</b></a><a href="features.html#feature-browser-mcp"><strong>Browser MCP</strong><span>Откройте агенту доступ к вкладке. Верните управление кнопкой Stop.</span><b>↗</b></a><a href="features.html#feature-project-routines"><strong>Рутины проекта</strong><span>Получайте отчёт по расписанию или план при изменении тикета.</span><b>↗</b></a><a href="features.html#project-memory-access"><strong>Память проекта</strong><span>Сохраните проверенный вывод из одной задачи для следующих.</span><b>↗</b></a><p>Supervisor · Эксперимент</p></div></section>
   <section id="faq" class="faq wrap">
     <h2>Частые вопросы.</h2>
     <div class="questions">
@@ -207,7 +256,7 @@
   </section>
 </main>
 <footer class="wrap">
-  <a class="brand" href="#top" aria-label="VibeVizor home"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
+  <a class="brand" href="#top" aria-label="Главная VibeVizor"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
   <a href="https://github.com/setixela/agentrelay-download/releases/latest">Что нового <svg class="ico"><use href="#diagonal"/></svg></a>
   <a href="https://github.com/setixela/agentrelay-download/issues">Обратная связь <svg class="ico"><use href="#diagonal"/></svg></a>
   <button id="motion" aria-pressed="false">Уменьшить движение</button>
@@ -215,8 +264,8 @@
 <dialog id="lightbox" aria-labelledby="still-name">
   <div class="dialog-head"><strong id="still-name"></strong>
     <button id="magnify" aria-pressed="false">В натуральную величину</button>
-    <a class="icon-btn" id="save-image" download aria-label="Save image" title="Save image"><svg class="ico"><use href="#download"/></svg></a>
-    <button class="icon-btn dismiss" aria-label="Close screenshot"><svg class="ico"><use href="#close"/></svg></button>
+    <a class="icon-btn" id="save-image" download aria-label="Сохранить снимок" title="Сохранить снимок"><svg class="ico"><use href="#download"/></svg></a>
+    <button class="icon-btn dismiss" aria-label="Закрыть снимок"><svg class="ico"><use href="#close"/></svg></button>
   </div>
   <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
 </dialog>

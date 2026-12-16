@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#060811">
-  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="en" href=".././">
   <link rel="alternate" hreflang="ru" href="../ru/">
   <link rel="alternate" hreflang="sr" href="../sr/">
   <meta name="description" content="Manage coding agents in a native Mac workspace. Run CLI sessions side by side, coordinate parallel tasks and preview changes in the built-in browser.">
@@ -13,10 +13,13 @@
   <link rel="icon" href="../assets/favicon-64.png" sizes="64x64" type="image/png">
   <link rel="preload" as="font" href="../v2/fonts/quicksand-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="../fonts/geologica-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../v2/style.css?v=9">
+  <link rel="stylesheet" href="../v2/style.css?v=10">
   <link rel="preload" as="image" href="../v2/media/poster.webp?v=7">
   <script defer src="../v2/motion.js"></script>
-  <script defer src="../v2/site.js?v=9"></script>
+  <script defer src="../v2/site.js?v=10"></script>
+  <link rel="stylesheet" href="../v2/explore.css?v=2">
+  <script defer src="../v2/explore.js"></script>
+  <script defer src="../v2/languages.js"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,14 +41,15 @@
   <div class="nav wrap">
     <a class="brand" aria-label="VibeVizor home" href="#top"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
     <nav id="links" aria-label="Main">
-      <a href="#film">Film</a>
       <a href="#sessions">Terminals</a>
       <a href="#supervisor">Supervisor</a>
+      <a href="#workspaces">Workspaces</a>
+      <a href="#connect">Integrations</a>
       <a href="#tools">Tools</a>
-      <a href="#faq">FAQ</a>
+      <a href="features.html">Features ↗</a>
     </nav>
     <div class="actions">
-      <div class="langs"><a lang="en" href="../" aria-current="page">EN</a><a lang="ru" href="../ru/">RU</a><a lang="sr" href="../sr/">SR</a></div><a class="nav-cta" href="#download-app"><svg class="ico"><use href="#apple"/></svg>Download</a>
+      <div class="langs"><a lang="en" href=".././" aria-current="page">EN</a><a lang="ru" href="../ru/">RU</a><a lang="sr" href="../sr/">SR</a></div><a class="nav-cta" href="#download-app"><svg class="ico"><use href="#apple"/></svg>Download</a>
       <button class="icon-btn menu-toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="ico"><use href="#menu"/></svg></button>
     </div>
   </div>
@@ -129,6 +133,45 @@
       </figcaption>
     </figure>
   </section>
+  <section id="workspaces" class="spaces wrap" data-picker>
+    <div>
+      <div class="eyebrow">Workspaces</div>
+      <h2>Switch projects.<br><span>Keep your place.</span></h2>
+      <p>Give each project its own terminals, editors and conversations. Move a running session to another workspace or pull the whole workspace onto a second display.</p>
+      <a class="discover" href="features.html#workspaces">Explore workspaces <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="workspace-preview">
+      <div class="windows" data-views><img width="2880" height="1800" loading="lazy" src="../v2/media/studio.webp?v=8" alt="Orbit / Web" aria-hidden="false" style="--layer:0"><img width="2880" height="1800" loading="lazy" src="../v2/media/cli.webp?v=8" alt="Orbit / CLI" aria-hidden="true" style="--layer:1"><img width="2880" height="1800" loading="lazy" src="../v2/media/sprint.webp?v=8" alt="Orbit / Core" aria-hidden="true" style="--layer:2"></div>
+      <div class="switches" role="group" aria-label="Workspaces"><button aria-pressed="true" style="--tint:#95baff"><b></b>Orbit / Web<kbd>⌥⌘1</kbd></button><button aria-pressed="false" style="--tint:#b69afd"><b></b>Orbit / CLI<kbd>⌥⌘2</kbd></button><button aria-pressed="false" style="--tint:#78e5ca"><b></b>Orbit / Core<kbd>⌥⌘3</kbd></button></div>
+    </div>
+  </section>
+  <section class="connections" id="connect" data-picker>
+    <div class="wrap">
+      <div class="eyebrow">Integrations</div>
+      <h2>From ticket <span>to pull request.</span></h2>
+      <p>Choose Jira Cloud or Notion for each workspace. Follow the changes in Git and hand a verified pull request to your team.</p>
+      <div class="providers" role="group" aria-label="Integrations"><button aria-pressed="true" aria-controls="source-0">Jira Cloud</button><button aria-pressed="false" aria-controls="source-1">Notion</button><button aria-pressed="false" aria-controls="source-2">Git + GitHub</button></div>
+      <div data-views>
+    <div id="source-0" class="source">
+      <div class="art"><img class="wide-shot" loading="lazy" src="../v2/media/editor.webp" alt="search.ts"><img class="issues" src="../v2/media/sprint-issues.webp" loading="lazy" alt="ORB-104 · Index track titles"></div>
+      <div class="source-copy"><h3>Your sprint, beside the code.</h3><p>Connect your Scrum board, pick a sprint and filter by assignee. Find ORB-104 in the backlog, open the issue beside the code and confirm a move to Code Review.</p>
+        <a class="discover" href="features.html#jira">Explore Jira Cloud <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div id="source-1" class="source" hidden>
+      <div class="art"><img class="wide-shot" loading="lazy" src="../v2/media/browser.webp" alt="Orbit · Rain">
+ <div class="notion" lang="en"><div>← &nbsp; Tickets <span>···</span></div><strong>Match artist names</strong>
+ <dl><dt>Status</dt><dd>● &nbsp; In progress</dd><dt>Project</dt><dd>Orbit</dd></dl>
+ <b>Description</b><p>Search for “Nova” in the library. Rain should appear even when the query is lowercase.</p><em>Open in Notion ↗</em></div></div>
+      <div class="source-copy"><h3>A board that follows your project.</h3><p>Connect a database and choose the property that defines your columns. Create a page for a search bug, edit the description and update its status without leaving the project.</p>
+        <a class="discover" href="features.html#notion">Explore Notion <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div id="source-2" class="source" hidden>
+      <div class="art"><img class="graph" loading="lazy" src="../v2/media/graph.webp" alt="Orbit · Git · search"><div class="pull" lang="en"><b>⑂ &nbsp; #42 &nbsp; Library search</b><p>search &nbsp; → &nbsp; main</p><span>✓ &nbsp; Tests passed</span></div></div>
+      <div class="source-copy"><small>Experimental · Supervisor</small><h3>Review the exact commit.</h3><p>Inspect the commit graph and stage just the lines you want. With GitHub CLI and an approved plan, Supervisor can wait for a CI check and mark a verified draft ready for review.</p>
+        <a class="discover" href="features.html#github">Explore Git + GitHub <span aria-hidden="true">↗</span></a></div>
+    </div></div>
+    </div>
+  </section>
   <section id="tools" class="tools" aria-labelledby="tools-title">
     <div class="wrap">
       <div class="eyebrow"><svg class="ico"><use href="#panes"/></svg> Workspace tools</div>
@@ -186,6 +229,10 @@
       </div>
     </div>
   </section>
+  <section id="more" class="more wrap"><div><div class="eyebrow">VibeVizor</div>
+    <h2>Beyond the terminal.</h2>
+    <a class="button primary" href="features.html">All features ↗</a></div>
+    <div><a href="features.html#activity"><strong>Activity timeline</strong><span>See which terminal just finished and jump straight to it.</span><b>↗</b></a><a href="features.html#feature-voice-in-supervisor-chat"><strong>Voice</strong><span>Dictate a task on your Mac and listen to Supervisor’s reply.</span><b>↗</b></a><a href="features.html#feature-browser-mcp"><strong>Browser MCP</strong><span>Share a tab with an agent. Take back control with Stop.</span><b>↗</b></a><a href="features.html#feature-project-routines"><strong>Project routines</strong><span>Schedule a report or propose a plan when a ticket changes.</span><b>↗</b></a><a href="features.html#project-memory-access"><strong>Project memory</strong><span>Review a lesson from one task before reusing it in the next.</span><b>↗</b></a><p>Supervisor · Experimental</p></div></section>
   <section id="faq" class="faq wrap">
     <h2>Good to know.</h2>
     <div class="questions">

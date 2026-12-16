@@ -1,6 +1,9 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   const $$ = selector => document.querySelectorAll(selector);
+  const lang = document.documentElement.lang.split('-')[0];
+  const labelFor = (english, russian, serbian) => ({ru:russian, sr:serbian}[lang] || english);
+  const mediaBase = new URL('media/',document.currentScript.src);
   const menu = $('.menu-toggle');
   const links = $('#links');
   const setMenu = show => {
@@ -26,7 +29,7 @@
   function setMotion(disabled){
     document.documentElement.toggleAttribute('data-still',disabled);
     motion.setAttribute('aria-pressed',String(disabled));
-    motion.textContent=disabled?(document.documentElement.lang==='ru'?'Включить движение':document.documentElement.lang.startsWith('sr')?'Uključi animacije':'Motion reduced'):(document.documentElement.lang==='ru'?'Уменьшить движение':document.documentElement.lang.startsWith('sr')?'Smanji animacije':'Reduce motion');
+    motion.textContent=disabled?labelFor('Motion reduced','Включить движение','Uključi animacije'):labelFor('Reduce motion','Уменьшить движение','Smanji animacije');
     motion.disabled=reduced.matches;
     notify();
   }
@@ -61,10 +64,10 @@
   }
   function updatePlayer(){
     const playing=!video.paused && failure.hidden;
-    icon(play,playing?'pause':'play',playing?(document.documentElement.lang==='ru'?'Пауза':document.documentElement.lang.startsWith('sr')?'Pauziraj':'Pause film'):(document.documentElement.lang==='ru'?'Смотреть':document.documentElement.lang.startsWith('sr')?'Pusti video':'Play film'));
-    icon(speaker,video.muted?'muted':'volume',video.muted?(document.documentElement.lang==='ru'?'Включить звук':document.documentElement.lang.startsWith('sr')?'Uključi zvuk':'Turn sound on'):(document.documentElement.lang==='ru'?'Без звука':document.documentElement.lang.startsWith('sr')?'Isključi zvuk':'Mute sound'));
+    icon(play,playing?'pause':'play',playing?labelFor('Pause film','Пауза','Pauziraj'):labelFor('Play film','Смотреть','Pusti video'));
+    icon(speaker,video.muted?'muted':'volume',video.muted?labelFor('Turn sound on','Включить звук','Uključi zvuk'):labelFor('Mute sound','Без звука','Isključi zvuk'));
     sound.classList.toggle('live',!video.muted && playing);
-    sound.lastElementChild.textContent=video.muted?(document.documentElement.lang==='ru'?'Со звуком':document.documentElement.lang.startsWith('sr')?'Pusti sa zvukom':'Play with sound'):(document.documentElement.lang==='ru'?'Без звука':document.documentElement.lang.startsWith('sr')?'Isključi zvuk':'Mute sound');
+    sound.lastElementChild.textContent=video.muted?labelFor('Play with sound','Со звуком','Sa zvukom'):labelFor('Mute sound','Без звука','Isključi zvuk');
     player.classList.toggle('playing',playing);
   }
   function advance(){
@@ -121,7 +124,7 @@
     else video.controls=true;
   };
   document.addEventListener('fullscreenchange',()=>{
-    icon(action,document.fullscreenElement?'close':'expand',document.fullscreenElement?'Exit full screen':'Full screen');
+    icon(action,document.fullscreenElement?'close':'expand',document.fullscreenElement?labelFor('Exit full screen','Выйти из полноэкранного режима','Izađi iz celog ekrana'):labelFor('Full screen','На весь экран','Ceo ekran'));
     syncFilm();
   });
   for (const btn of $$('[data-time]')){
@@ -261,9 +264,9 @@
     dialog.addEventListener('close',notify);
   });
   const titles={
-    sprint:(document.documentElement.lang==='ru'?'Спринт':document.documentElement.lang.startsWith('sr')?'Sprint':'Sprint'), workspace:(document.documentElement.lang==='ru'?'Рабочее пространство':document.documentElement.lang.startsWith('sr')?'Radni prostor':'Workspace'), cli:(document.documentElement.lang==='ru'?'CLI-сессии':document.documentElement.lang.startsWith('sr')?'CLI sesije':'CLI sessions'),
-    progress:'Supervisor', review:(document.documentElement.lang==='ru'?'Запрос ревью':document.documentElement.lang.startsWith('sr')?'Zahtev za pregled':'Review request'), studio:(document.documentElement.lang==='ru'?'Проект Orbit':document.documentElement.lang.startsWith('sr')?'Projekat Orbit':'Orbit workspace'),
-    files:(document.documentElement.lang==='ru'?'Файлы':document.documentElement.lang.startsWith('sr')?'Fajlovi':'File browser'), editor:(document.documentElement.lang==='ru'?'Редактор':document.documentElement.lang.startsWith('sr')?'Uređivač teksta':'Text editor'), notebook:(document.documentElement.lang==='ru'?'Заметки проекта':document.documentElement.lang.startsWith('sr')?'Beleške projekta':'Project notes')
+    sprint:labelFor('Sprint','Спринт','Sprint'), workspace:labelFor('Workspace','Рабочее пространство','Radni prostor'), cli:labelFor('CLI sessions','CLI-сессии','CLI sesije'),
+    progress:'Supervisor', review:labelFor('Review request','Запрос ревью','Zahtev za pregled'), studio:labelFor('Orbit workspace','Проект Orbit','Projekat Orbit'),
+    files:labelFor('File browser','Файлы','Fajlovi'), editor:labelFor('Text editor','Редактор','Uređivač teksta'), notebook:labelFor('Project notes','Заметки проекта','Beleške projekta')
   };
 
   const tabs=Array.from($$('.tool-tabs [role="tab"]'));
@@ -295,7 +298,7 @@
   function zoom(on,anchorX=.5,anchorY=.5){
     viewport.classList.toggle('zoom',on);
     $('#magnify').setAttribute('aria-pressed',String(on));
-    $('#magnify').textContent=on?(document.documentElement.lang==='ru'?'Вписать в окно':document.documentElement.lang.startsWith('sr')?'Uklopi u prozor':'Fit to window'):(document.documentElement.lang==='ru'?'В натуральную величину':document.documentElement.lang.startsWith('sr')?'Stvarna veličina':'Actual size');
+    $('#magnify').textContent=on?labelFor('Fit to window','Вписать в окно','Uklopi u prozor'):labelFor('Actual size','В натуральную величину','Stvarna veličina');
     viewport.scrollTo(on?image.offsetWidth*anchorX-viewport.clientWidth/2:0,on?image.offsetHeight*anchorY-viewport.clientHeight/2:0);
   }
   $$('button[data-still]').forEach(button=>{
@@ -303,7 +306,7 @@
       const name=button.dataset.still;
       const still=button.querySelector('img') ||
         button.closest('figure')?.querySelector('button[data-still="'+name+'"] img');
-      image.src=$('#save-image').href=still?.src || new URL('media/',document.querySelector('script[src*="site.js"]').src).href+name+'.webp?v=8';
+      image.src=$('#save-image').href=still?.src || new URL(name+'.webp?v=8',mediaBase).href;
       image.alt=still?.alt ||
         'Supervisor and two workers updating the search feature in Orbit.';
       $('#still-name').textContent=titles[name] || $('#tab-'+name).textContent;
