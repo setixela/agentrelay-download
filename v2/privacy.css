@@ -1,0 +1,7 @@
+details.privacy {padding:16px 0;color:var(--mist);border-top:1px solid var(--hair)}
+.privacy summary {font:500 16px var(--display);cursor:pointer;min-height:44px}
+.privacy p {margin:14px 0;max-width:82ch;font:300 15px/1.6 Geologica,sans-serif}
+.privacy label {display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.privacy input {width:18px;height:18px;accent-color:var(--blue);margin:0;padding:0;flex:none}
+.privacy [role=status] {font-size:14px;color:var(--blue);margin-inline-start:12px}
+@media(max-width:600px){.privacy [role=status]{display:block;margin:8px 0}}

@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="../v2/features.css">
   <script defer src="../v2/features.js"></script>
   <script defer src="../v2/languages.js"></script>
+  <meta name="vv-count" content="https://vibevizor.com/c/v1/hit.php">
+  <link rel="stylesheet" href="../v2/privacy.css">
+  <script defer src="../v2/counts.js"></script>
 </head>
 <body id="top">
 <header><div class="nav wrap">
@@ -232,6 +235,14 @@
     </div>
   </div>
 </main>
+<details class="privacy wrap" id="privacy">
+  <summary>Privatnost i statistika</summary>
+  <p>Sajt beleži prvi pregled po kartici, jezik, kategoriju izvora posete i klikove na vezu za ZIP. Brojač ne koristi kolačiće ni identifikatore posetilaca. Izbor ostaje u pregledaču. Global Privacy Control isključuje brojanje.</p>
+  <label><input id="count-enabled" type="checkbox" disabled> Računaj moje posete i klikove za preuzimanje</label>
+  <span id="count-status" role="status">Brojanje je isključeno u ovom pregledaču.</span>
+  <p>Od verzije 1.1.50 VibeVizor podrazumevano ne šalje statistiku. U odeljku Settings → Diagnostics možete dozvoliti da se lokalni macOS profil broji jednom, a aktivnost dnevno, nedeljno i mesečno. Šalju se samo verzija aplikacije i glavna verzija macOS sistema. Kod, upiti, putanje i identifikator instalacije se ne šalju. Slanje možete isključiti u svakom trenutku.</p>
+  <p>Brojevi se sabiraju po UTC danima. Hosting može zasebno čuvati evidenciju pristupa sa IP adresama. GitHub hostuje preuzimanja i vodi sopstvenu statistiku.</p>
+</details>
 <footer class="wrap"><a href="./">← VibeVizor</a><a href="./#download-app">Preuzmi za Mac</a><a href="#top">Na vrh ↑</a></footer>
 </body>
 </html>

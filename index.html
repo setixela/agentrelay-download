@@ -20,6 +20,9 @@
   <link rel="stylesheet" href="v2/explore.css?v=3">
   <script defer src="v2/explore.js"></script>
   <script defer src="v2/languages.js"></script>
+  <meta name="vv-count" content="https://vibevizor.com/c/v1/hit.php">
+  <link rel="stylesheet" href="v2/privacy.css">
+  <script defer src="v2/counts.js"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -258,13 +261,21 @@
     <img src="v2/media/app.png" width="124" height="124" loading="lazy" alt="">
     <h2>Bring your agents together.</h2>
     <p>Unzip the download, move VibeVizor to Applications,<br> then pick a project folder and an installed CLI.</p>
-    <a class="button primary" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Download for Mac</a>
+    <a class="button primary" data-vv-count="dl" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Download for Mac</a>
     <p class="compat">Free <i></i> macOS 14+ <i></i> Apple silicon</p>
     <!-- RELEASE_META_START -->
             <p class="build-meta">Version 1.1.49 · build 74 · published <time datetime="2026-12-16T19:05:14+01:00">16 December 2026, 19:05:14 CET</time></p>
             <!-- RELEASE_META_END -->
   </section>
 </main>
+<details class="privacy wrap" id="privacy">
+  <summary>Privacy & statistics</summary>
+  <p>This site counts the first view per tab, the language, a broad referral category and clicks on the app ZIP. No analytics cookies or visitor IDs. Your choice stays in this browser. Global Privacy Control turns counting off.</p>
+  <label><input id="count-enabled" type="checkbox" disabled> Count my visits and download clicks</label>
+  <span id="count-status" role="status">Counting is off in this browser.</span>
+  <p>In VibeVizor 1.1.50 and later, usage sharing is off by default. Enable it in Settings → Diagnostics to send one count for this local Mac profile and activity counts for the day, week and month. Only the app version and macOS major version accompany these counts. No code, prompts, paths or installation ID. Disable it at any time to stop sending.</p>
+  <p>Counters are aggregated by UTC date. The hosting provider may keep separate access logs including IP addresses. GitHub hosts downloads and maintains its own statistics.</p>
+</details>
 <footer class="wrap">
   <a class="brand" href="#top" aria-label="VibeVizor home"><img src="v2/media/mark.svg?v=2" alt=""><img src="v2/media/wordmark.svg" alt=""></a>
   <a href="https://github.com/setixela/agentrelay-download/releases/latest">Release notes <svg class="ico"><use href="#diagonal"/></svg></a>

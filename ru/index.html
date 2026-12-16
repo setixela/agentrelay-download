@@ -22,6 +22,9 @@
   <link rel="stylesheet" href="../v2/explore.css?v=3">
   <script defer src="../v2/explore.js"></script>
   <script defer src="../v2/languages.js"></script>
+  <meta name="vv-count" content="https://vibevizor.com/c/v1/hit.php">
+  <link rel="stylesheet" href="../v2/privacy.css">
+  <script defer src="../v2/counts.js"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -260,13 +263,21 @@
     <img src="../v2/media/app.png" width="124" height="124" loading="lazy" alt="">
     <h2>Соберите агентов вместе.</h2>
     <p>Распакуйте архив, перенесите VibeVizor в «Программы»,<br> затем выберите папку проекта и установленный CLI.</p>
-    <a class="button primary" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Скачать для Mac</a>
+    <a class="button primary" data-vv-count="dl" href="https://github.com/setixela/agentrelay-download/releases/latest/download/AgentRelay-macOS.zip"><svg class="ico"><use href="#apple"/></svg>Скачать для Mac</a>
     <p class="compat">Бесплатно <i></i> macOS 14+ <i></i> Apple silicon</p>
     <!-- RELEASE_META_START -->
             <p class="build-meta">Версия 1.1.49 · сборка 74 · опубликовано <time datetime="2026-12-16T19:05:14+01:00">16 декабря 2026, 19:05:14 CET</time></p>
             <!-- RELEASE_META_END -->
   </section>
 </main>
+<details class="privacy wrap" id="privacy">
+  <summary>Конфиденциальность и статистика</summary>
+  <p>Сайт учитывает первый просмотр во вкладке, язык, категорию источника перехода и клики по ссылке на ZIP. Счётчик не использует cookies и идентификаторы посетителей. Выбор хранится в браузере. Global Privacy Control отключает подсчёт.</p>
+  <label><input id="count-enabled" type="checkbox" disabled> Учитывать мои посещения и клики по скачиванию</label>
+  <span id="count-status" role="status">Подсчёт выключен в этом браузере.</span>
+  <p>В VibeVizor с версии 1.1.50 отправка выключена по умолчанию. В настройках диагностики можно разрешить однократный учёт профиля macOS и счётчики активности за день, неделю и месяц. Передаются только версия приложения и основная версия macOS. Код, запросы, пути и идентификатор установки не отправляются. Отправку можно отключить в любой момент.</p>
+  <p>Счётчики суммируются по дням UTC. Хостинг может отдельно вести журналы доступа с IP-адресами. GitHub хранит файлы для скачивания и ведёт собственную статистику.</p>
+</details>
 <footer class="wrap">
   <a class="brand" href="#top" aria-label="Главная VibeVizor"><img src="../v2/media/mark.svg?v=2" alt=""><img src="../v2/media/wordmark.svg" alt=""></a>
   <a href="https://github.com/setixela/agentrelay-download/releases/latest">Что нового <svg class="ico"><use href="#diagonal"/></svg></a>

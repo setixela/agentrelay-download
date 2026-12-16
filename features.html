@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="v2/features.css">
   <script defer src="v2/features.js"></script>
   <script defer src="v2/languages.js"></script>
+  <meta name="vv-count" content="https://vibevizor.com/c/v1/hit.php">
+  <link rel="stylesheet" href="v2/privacy.css">
+  <script defer src="v2/counts.js"></script>
 </head>
 <body id="top">
 <header><div class="nav wrap">
@@ -231,6 +234,14 @@
     </div>
   </div>
 </main>
+<details class="privacy wrap" id="privacy">
+  <summary>Privacy & statistics</summary>
+  <p>This site counts the first view per tab, the language, a broad referral category and clicks on the app ZIP. No analytics cookies or visitor IDs. Your choice stays in this browser. Global Privacy Control turns counting off.</p>
+  <label><input id="count-enabled" type="checkbox" disabled> Count my visits and download clicks</label>
+  <span id="count-status" role="status">Counting is off in this browser.</span>
+  <p>In VibeVizor 1.1.50 and later, usage sharing is off by default. Enable it in Settings → Diagnostics to send one count for this local Mac profile and activity counts for the day, week and month. Only the app version and macOS major version accompany these counts. No code, prompts, paths or installation ID. Disable it at any time to stop sending.</p>
+  <p>Counters are aggregated by UTC date. The hosting provider may keep separate access logs including IP addresses. GitHub hosts downloads and maintains its own statistics.</p>
+</details>
 <footer class="wrap"><a href="./">← VibeVizor</a><a href="./#download-app">Download for Mac</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
