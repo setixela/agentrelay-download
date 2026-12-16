@@ -37,9 +37,6 @@
       <div class="finder"><input type="search" placeholder="Find a feature" aria-label="Find a feature"><output aria-live="polite">139</output></div>
       <div class="contents">
         <a href="#workspaces">Workspaces</a>
-        <a href="#jira-notion">Ticket connections</a>
-        <a href="#jira">Jira Cloud</a>
-        <a href="#notion">Notion</a>
         <a href="#canvas-layout">Canvas &amp; Layout</a>
         <a href="#cli-sessions">CLI Sessions</a>
         <a href="#terminal-tools-messages">Terminal Tools &amp; Messages</a>
@@ -52,6 +49,9 @@
         <a href="#supervisor-planning">Supervisor Planning</a>
         <a href="#managed-work-approvals">Managed Work &amp; Approvals</a>
         <a href="#project-memory-access">Project Memory &amp; Access</a>
+        <a href="#jira-notion">Ticket connections</a>
+        <a href="#jira">Jira Cloud</a>
+        <a href="#notion">Notion</a>
         <a href="#appearance-mac-setup">Appearance &amp; Mac Setup</a></div>
     </aside>
     <div class="chapters"><p role="status" hidden>No matches. Try Git, terminal or Jira.</p>
@@ -67,28 +67,6 @@
         <article id="feature-workspace-keys" data-keywords="Workspace keys"><h3><a href="#feature-workspace-keys">Workspace keys</a></h3><p>Create a workspace with ⇧⌘N. Jump to the first nine with ⌥⌘1–9 or move between neighboring workspaces with ⌥⌘[ and ⌥⌘].</p></article>
         <article id="feature-return-to-the-main-window" data-keywords="Return to the main window"><h3><a href="#feature-return-to-the-main-window">Return to the main window</a></h3><p>Close a detached window to return that workspace to the list. The cards and running processes stay together.</p></article>
         <article id="feature-project-picker" data-keywords="Project picker"><h3><a href="#feature-project-picker">Project picker</a></h3><p>Add multiple folders, sort by name or recent use, start in your home folder, or forget an entry without deleting its files.</p></article>
-      </section>
-      <section id="jira-notion"><h2>Ticket connections</h2>
-        <article id="feature-connection-scope" data-keywords="Connection scope"><h3><a href="#feature-connection-scope">Connection scope</a></h3><p>Let Tickets follow the active project folder, or pin a board to a workspace across folder changes. Jira and Notion keep separate bindings and drafts.</p></article>
-        <article id="feature-local-ticket-cache" data-keywords="Local ticket cache"><h3><a href="#feature-local-ticket-cache">Local ticket cache</a></h3><p>Read previously loaded ticket data when the service is unavailable. Jira status changes and new Notion tickets require a connection.</p></article>
-        <article id="feature-tickets-for-managed-work" data-keywords="Tickets for managed work"><h3><a href="#feature-tickets-for-managed-work">Tickets for managed work</a></h3><p>Import context or link an existing issue from either service. Supervisor can also create Notion pages when enabled. It cannot create Jira issues.</p></article>
-      </section>
-      <section id="jira"><h2>Jira Cloud</h2>
-        <article id="feature-jira-sign-in" data-keywords="Jira sign-in"><h3><a href="#feature-jira-sign-in">Jira sign-in</a></h3><p>Use Atlassian’s MCP sign-in or connect an installed and authenticated TWG CLI. Choose the Scrum board and sprint explicitly.</p></article>
-        <article id="feature-jira-board-selection" data-keywords="Jira board selection"><h3><a href="#feature-jira-board-selection">Jira board selection</a></h3><p>Connect a Jira Cloud site, sort Scrum boards and sprints by name or recency, and choose a sprint. Changing sprints is always explicit.</p></article>
-        <article id="feature-jira-sprint-view" data-keywords="Jira sprint view"><h3><a href="#feature-jira-sprint-view">Jira sprint view</a></h3><p>See grouped sprint issues, open issue details, and filter by assignee. Code Review can appear as its own group.</p></article>
-        <article id="feature-assignee-focus" data-keywords="Assignee focus"><h3><a href="#feature-assignee-focus">Assignee focus</a></h3><p>Switch between the whole sprint, unassigned issues and one teammate. Open an issue by its key or title.</p></article>
-        <article id="feature-review-column" data-keywords="Review column"><h3><a href="#feature-review-column">Review column</a></h3><p>Spot Code Review issues separately even when the board groups them with In Progress. The original Jira board stays as configured.</p></article>
-        <article id="feature-jira-backlog-view" data-keywords="Jira backlog view"><h3><a href="#feature-jira-backlog-view">Jira backlog view</a></h3><p>Search the selected Scrum board by key or text, combine assignee, status, priority, and project filters, and sort the results.</p></article>
-        <article id="feature-cross-project-backlog" data-keywords="Cross-project backlog"><h3><a href="#feature-cross-project-backlog">Cross-project backlog</a></h3><p>Include completed issues and work outside the current sprint. Narrow a shared board to one project prefix.</p></article>
-        <article id="feature-jira-workflow-transitions" data-keywords="Jira workflow transitions"><h3><a href="#feature-jira-workflow-transitions">Jira workflow transitions</a></h3><p>Change status from the issue or by dragging it to a group. VibeVizor shows valid transitions and asks you to confirm the change.</p></article>
-      </section>
-      <section id="notion"><h2>Notion</h2>
-        <article id="feature-notion-database-connection" data-keywords="Notion database connection"><h3><a href="#feature-notion-database-connection">Notion database connection</a></h3><p>Enter a database link or ID and a supported token. Select a data source and the Status or Select property that groups the board.</p></article>
-        <article id="feature-notion-board" data-keywords="Notion board"><h3><a href="#feature-notion-board">Notion board</a></h3><p>Connect a Notion database, browse tickets grouped by status, and open the original page from its detail view.</p></article>
-        <article id="feature-notion-properties" data-keywords="Notion properties"><h3><a href="#feature-notion-properties">Notion properties</a></h3><p>Change a title, status, supported rich-text properties or the description in the ticket panel. Open the original page for other blocks.</p></article>
-        <article id="feature-new-notion-pages" data-keywords="New Notion pages"><h3><a href="#feature-new-notion-pages">New Notion pages</a></h3><p>Create a ticket with a title and status, or let the database set the initial status. The connection needs permission to insert content.</p></article>
-        <article id="feature-notion-editing-and-creation" data-keywords="Notion editing and creation"><h3><a href="#feature-notion-editing-and-creation">Notion editing and creation</a></h3><p>Create tickets online and edit supported titles, statuses, properties, and descriptions. Local drafts survive interrupted sync and flag conflicts.</p></article>
       </section>
       <section id="canvas-layout"><h2>Canvas &amp; Layout</h2>
         <article id="feature-freeform-canvas" data-keywords="Freeform canvas"><h3><a href="#feature-freeform-canvas">Freeform canvas</a></h3><p>Place and resize terminals and editors on the same canvas, with live content visible while you move them.</p></article>
@@ -217,6 +195,28 @@
         <article id="feature-executor-track-record" data-keywords="Executor track record"><h3><a href="#feature-executor-track-record">Executor track record</a></h3><p>See a model’s independent-review results in the workspace once enough stages have finished. The numbers leave routing decisions to you.</p></article>
         <article id="feature-agent-feedback" data-keywords="Agent feedback"><h3><a href="#feature-agent-feedback">Agent feedback</a></h3><p>Find reports from managed agents about blocked tools, instructions, or environments alongside their role, provider, and model.</p></article>
         <article id="feature-memory-inspection" data-keywords="Memory inspection"><h3><a href="#feature-memory-inspection">Memory inspection</a></h3><p>See why an attempt received a particular memory excerpt and inspect the evidence behind it.</p></article>
+      </section>
+      <section id="jira-notion"><h2>Ticket connections</h2>
+        <article id="feature-connection-scope" data-keywords="Connection scope"><h3><a href="#feature-connection-scope">Connection scope</a></h3><p>Let Tickets follow the active project folder, or pin a board to a workspace across folder changes. Jira and Notion keep separate bindings and drafts.</p></article>
+        <article id="feature-local-ticket-cache" data-keywords="Local ticket cache"><h3><a href="#feature-local-ticket-cache">Local ticket cache</a></h3><p>Read previously loaded ticket data when the service is unavailable. Jira status changes and new Notion tickets require a connection.</p></article>
+        <article id="feature-tickets-for-managed-work" data-keywords="Tickets for managed work"><h3><a href="#feature-tickets-for-managed-work">Tickets for managed work</a></h3><p>Import context or link an existing issue from either service. Supervisor can also create Notion pages when enabled. It cannot create Jira issues.</p></article>
+      </section>
+      <section id="jira"><h2>Jira Cloud</h2>
+        <article id="feature-jira-sign-in" data-keywords="Jira sign-in"><h3><a href="#feature-jira-sign-in">Jira sign-in</a></h3><p>Use Atlassian’s MCP sign-in or connect an installed and authenticated TWG CLI. Choose the Scrum board and sprint explicitly.</p></article>
+        <article id="feature-jira-board-selection" data-keywords="Jira board selection"><h3><a href="#feature-jira-board-selection">Jira board selection</a></h3><p>Connect a Jira Cloud site, sort Scrum boards and sprints by name or recency, and choose a sprint. Changing sprints is always explicit.</p></article>
+        <article id="feature-jira-sprint-view" data-keywords="Jira sprint view"><h3><a href="#feature-jira-sprint-view">Jira sprint view</a></h3><p>See grouped sprint issues, open issue details, and filter by assignee. Code Review can appear as its own group.</p></article>
+        <article id="feature-assignee-focus" data-keywords="Assignee focus"><h3><a href="#feature-assignee-focus">Assignee focus</a></h3><p>Switch between the whole sprint, unassigned issues and one teammate. Open an issue by its key or title.</p></article>
+        <article id="feature-review-column" data-keywords="Review column"><h3><a href="#feature-review-column">Review column</a></h3><p>Spot Code Review issues separately even when the board groups them with In Progress. The original Jira board stays as configured.</p></article>
+        <article id="feature-jira-backlog-view" data-keywords="Jira backlog view"><h3><a href="#feature-jira-backlog-view">Jira backlog view</a></h3><p>Search the selected Scrum board by key or text, combine assignee, status, priority, and project filters, and sort the results.</p></article>
+        <article id="feature-cross-project-backlog" data-keywords="Cross-project backlog"><h3><a href="#feature-cross-project-backlog">Cross-project backlog</a></h3><p>Include completed issues and work outside the current sprint. Narrow a shared board to one project prefix.</p></article>
+        <article id="feature-jira-workflow-transitions" data-keywords="Jira workflow transitions"><h3><a href="#feature-jira-workflow-transitions">Jira workflow transitions</a></h3><p>Change status from the issue or by dragging it to a group. VibeVizor shows valid transitions and asks you to confirm the change.</p></article>
+      </section>
+      <section id="notion"><h2>Notion</h2>
+        <article id="feature-notion-database-connection" data-keywords="Notion database connection"><h3><a href="#feature-notion-database-connection">Notion database connection</a></h3><p>Enter a database link or ID and a supported token. Select a data source and the Status or Select property that groups the board.</p></article>
+        <article id="feature-notion-board" data-keywords="Notion board"><h3><a href="#feature-notion-board">Notion board</a></h3><p>Connect a Notion database, browse tickets grouped by status, and open the original page from its detail view.</p></article>
+        <article id="feature-notion-properties" data-keywords="Notion properties"><h3><a href="#feature-notion-properties">Notion properties</a></h3><p>Change a title, status, supported rich-text properties or the description in the ticket panel. Open the original page for other blocks.</p></article>
+        <article id="feature-new-notion-pages" data-keywords="New Notion pages"><h3><a href="#feature-new-notion-pages">New Notion pages</a></h3><p>Create a ticket with a title and status, or let the database set the initial status. The connection needs permission to insert content.</p></article>
+        <article id="feature-notion-editing-and-creation" data-keywords="Notion editing and creation"><h3><a href="#feature-notion-editing-and-creation">Notion editing and creation</a></h3><p>Create tickets online and edit supported titles, statuses, properties, and descriptions. Local drafts survive interrupted sync and flag conflicts.</p></article>
       </section>
       <section id="appearance-mac-setup"><h2>Appearance &amp; Mac Setup</h2>
         <article id="feature-themes-and-colors" data-keywords="Themes and colors"><h3><a href="#feature-themes-and-colors">Themes and colors</a></h3><p>Follow macOS appearance or choose Light or Dark. Start with one of five palettes and adjust colors independently for each appearance.</p></article>

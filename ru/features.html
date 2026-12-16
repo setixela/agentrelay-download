@@ -38,9 +38,6 @@
       <div class="finder"><input type="search" placeholder="Найти функцию" aria-label="Найти функцию"><output aria-live="polite">139</output></div>
       <div class="contents">
         <a href="#workspaces">Рабочие пространства</a>
-        <a href="#jira-notion">Подключения к задачам</a>
-        <a href="#jira">Jira Cloud</a>
-        <a href="#notion">Notion</a>
         <a href="#canvas-layout">Холст и раскладка</a>
         <a href="#cli-sessions">Сессии CLI</a>
         <a href="#terminal-tools-messages">Терминал и сообщения</a>
@@ -53,6 +50,9 @@
         <a href="#supervisor-planning">Планирование в Supervisor</a>
         <a href="#managed-work-approvals">Управление задачами и согласования</a>
         <a href="#project-memory-access">Память проекта и доступ</a>
+        <a href="#jira-notion">Подключения к задачам</a>
+        <a href="#jira">Jira Cloud</a>
+        <a href="#notion">Notion</a>
         <a href="#appearance-mac-setup">Оформление и настройки Mac</a></div>
     </aside>
     <div class="chapters"><p role="status" hidden>Ничего не найдено. Попробуйте Git, терминал или Jira.</p>
@@ -68,28 +68,6 @@
         <article id="feature-workspace-keys" data-keywords="Workspace keys"><h3><a href="#feature-workspace-keys">Горячие клавиши пространств</a></h3><p>Создайте пространство сочетанием ⇧⌘N. Переходите к первым девяти через ⌥⌘1–9, а к соседним через ⌥⌘[ и ⌥⌘].</p></article>
         <article id="feature-return-to-the-main-window" data-keywords="Return to the main window"><h3><a href="#feature-return-to-the-main-window">Возврат в главное окно</a></h3><p>Закройте отдельное окно, чтобы вернуть пространство в список. Карточки и запущенные процессы сохранятся.</p></article>
         <article id="feature-project-picker" data-keywords="Project picker"><h3><a href="#feature-project-picker">Выбор проекта</a></h3><p>Добавляйте несколько папок, сортируйте их по имени или недавнему использованию, запускайтесь в домашней папке и убирайте записи из списка без удаления файлов.</p></article>
-      </section>
-      <section id="jira-notion"><h2>Подключения к задачам</h2>
-        <article id="feature-connection-scope" data-keywords="Connection scope"><h3><a href="#feature-connection-scope">Область подключения</a></h3><p>Панель Tickets может следовать за активной папкой проекта или сохранять выбранную доску при смене папки. У Jira и Notion отдельные привязки и черновики.</p></article>
-        <article id="feature-local-ticket-cache" data-keywords="Local ticket cache"><h3><a href="#feature-local-ticket-cache">Локальный кэш задач</a></h3><p>Просматривайте загруженные ранее задачи, если сервис недоступен. Для смены статуса в Jira и создания задач в Notion нужно подключение.</p></article>
-        <article id="feature-tickets-for-managed-work" data-keywords="Tickets for managed work"><h3><a href="#feature-tickets-for-managed-work">Задачи для Supervisor</a></h3><p>Импортируйте контекст или привяжите существующую задачу из Jira или Notion. Supervisor может создавать страницы Notion, если эта возможность включена.</p></article>
-      </section>
-      <section id="jira"><h2>Jira Cloud</h2>
-        <article id="feature-jira-sign-in" data-keywords="Jira sign-in"><h3><a href="#feature-jira-sign-in">Вход в Jira</a></h3><p>Войдите через MCP Atlassian или подключите установленный TWG CLI с настроенной авторизацией. Выберите Scrum-доску и спринт вручную.</p></article>
-        <article id="feature-jira-board-selection" data-keywords="Jira board selection"><h3><a href="#feature-jira-board-selection">Выбор доски Jira</a></h3><p>Подключите сайт Jira Cloud и сортируйте Scrum-доски и спринты по имени или дате. Спринт меняется только по вашему выбору.</p></article>
-        <article id="feature-jira-sprint-view" data-keywords="Jira sprint view"><h3><a href="#feature-jira-sprint-view">Спринт Jira</a></h3><p>Просматривайте задачи спринта по группам, открывайте подробности и фильтруйте по исполнителю. Code Review может отображаться отдельной группой.</p></article>
-        <article id="feature-assignee-focus" data-keywords="Assignee focus"><h3><a href="#feature-assignee-focus">Фильтр по исполнителю</a></h3><p>Показывайте весь спринт, задачи без исполнителя или задачи одного коллеги. Открывайте задачу по ключу или заголовку.</p></article>
-        <article id="feature-review-column" data-keywords="Review column"><h3><a href="#feature-review-column">Колонка проверки кода</a></h3><p>Просматривайте Code Review отдельно, даже если на доске Jira эти задачи входят в In Progress. Настройки исходной доски сохраняются.</p></article>
-        <article id="feature-jira-backlog-view" data-keywords="Jira backlog view"><h3><a href="#feature-jira-backlog-view">Бэклог Jira</a></h3><p>Ищите задачи выбранной Scrum-доски по ключу или тексту. Сочетайте фильтры по исполнителю, статусу, приоритету и проекту, затем сортируйте результаты.</p></article>
-        <article id="feature-cross-project-backlog" data-keywords="Cross-project backlog"><h3><a href="#feature-cross-project-backlog">Бэклог нескольких проектов</a></h3><p>Включайте завершённые задачи и работу за пределами текущего спринта. Ограничивайте общую доску префиксом одного проекта.</p></article>
-        <article id="feature-jira-workflow-transitions" data-keywords="Jira workflow transitions"><h3><a href="#feature-jira-workflow-transitions">Переходы между статусами Jira</a></h3><p>Меняйте статус из карточки задачи или перетаскиванием в нужную группу. VibeVizor показывает допустимые переходы и запрашивает подтверждение.</p></article>
-      </section>
-      <section id="notion"><h2>Notion</h2>
-        <article id="feature-notion-database-connection" data-keywords="Notion database connection"><h3><a href="#feature-notion-database-connection">Подключение базы Notion</a></h3><p>Укажите ссылку или ID базы и подходящий токен. Выберите источник данных и свойство Status или Select для группировки.</p></article>
-        <article id="feature-notion-board" data-keywords="Notion board"><h3><a href="#feature-notion-board">Доска Notion</a></h3><p>Подключите базу Notion, просматривайте задачи по статусам и открывайте исходные страницы из карточек задач.</p></article>
-        <article id="feature-notion-properties" data-keywords="Notion properties"><h3><a href="#feature-notion-properties">Свойства Notion</a></h3><p>Меняйте заголовок, статус, поддерживаемые текстовые свойства с форматированием и описание на панели задачи. Остальные блоки доступны на исходной странице.</p></article>
-        <article id="feature-new-notion-pages" data-keywords="New Notion pages"><h3><a href="#feature-new-notion-pages">Новые страницы Notion</a></h3><p>Создайте задачу с заголовком и статусом или используйте начальный статус базы. Для подключения нужно право добавлять содержимое.</p></article>
-        <article id="feature-notion-editing-and-creation" data-keywords="Notion editing and creation"><h3><a href="#feature-notion-editing-and-creation">Создание и редактирование в Notion</a></h3><p>Создавайте задачи онлайн и меняйте поддерживаемые заголовки, статусы, свойства и описания. Локальные черновики сохраняются при сбоях синхронизации и показывают конфликты.</p></article>
       </section>
       <section id="canvas-layout"><h2>Холст и раскладка</h2>
         <article id="feature-freeform-canvas" data-keywords="Freeform canvas"><h3><a href="#feature-freeform-canvas">Свободный холст</a></h3><p>Размещайте терминалы и редакторы на одном холсте. Содержимое остаётся видимым при переносе и изменении размера.</p></article>
@@ -218,6 +196,28 @@
         <article id="feature-executor-track-record" data-keywords="Executor track record"><h3><a href="#feature-executor-track-record">Результаты исполнителей</a></h3><p>После завершения достаточного числа этапов смотрите результаты независимого ревью для каждой модели в пространстве. Выбор модели остаётся за вами.</p></article>
         <article id="feature-agent-feedback" data-keywords="Agent feedback"><h3><a href="#feature-agent-feedback">Обратная связь агентов</a></h3><p>Просматривайте отчёты управляемых агентов о проблемах с инструментами, инструкциями или средой. Рядом указаны роль, провайдер и модель.</p></article>
         <article id="feature-memory-inspection" data-keywords="Memory inspection"><h3><a href="#feature-memory-inspection">Проверка контекста из памяти</a></h3><p>Смотрите, почему попытке передали конкретную выдержку из памяти, и изучайте материалы, на которых она основана.</p></article>
+      </section>
+      <section id="jira-notion"><h2>Подключения к задачам</h2>
+        <article id="feature-connection-scope" data-keywords="Connection scope"><h3><a href="#feature-connection-scope">Область подключения</a></h3><p>Панель Tickets может следовать за активной папкой проекта или сохранять выбранную доску при смене папки. У Jira и Notion отдельные привязки и черновики.</p></article>
+        <article id="feature-local-ticket-cache" data-keywords="Local ticket cache"><h3><a href="#feature-local-ticket-cache">Локальный кэш задач</a></h3><p>Просматривайте загруженные ранее задачи, если сервис недоступен. Для смены статуса в Jira и создания задач в Notion нужно подключение.</p></article>
+        <article id="feature-tickets-for-managed-work" data-keywords="Tickets for managed work"><h3><a href="#feature-tickets-for-managed-work">Задачи для Supervisor</a></h3><p>Импортируйте контекст или привяжите существующую задачу из Jira или Notion. Supervisor может создавать страницы Notion, если эта возможность включена.</p></article>
+      </section>
+      <section id="jira"><h2>Jira Cloud</h2>
+        <article id="feature-jira-sign-in" data-keywords="Jira sign-in"><h3><a href="#feature-jira-sign-in">Вход в Jira</a></h3><p>Войдите через MCP Atlassian или подключите установленный TWG CLI с настроенной авторизацией. Выберите Scrum-доску и спринт вручную.</p></article>
+        <article id="feature-jira-board-selection" data-keywords="Jira board selection"><h3><a href="#feature-jira-board-selection">Выбор доски Jira</a></h3><p>Подключите сайт Jira Cloud и сортируйте Scrum-доски и спринты по имени или дате. Спринт меняется только по вашему выбору.</p></article>
+        <article id="feature-jira-sprint-view" data-keywords="Jira sprint view"><h3><a href="#feature-jira-sprint-view">Спринт Jira</a></h3><p>Просматривайте задачи спринта по группам, открывайте подробности и фильтруйте по исполнителю. Code Review может отображаться отдельной группой.</p></article>
+        <article id="feature-assignee-focus" data-keywords="Assignee focus"><h3><a href="#feature-assignee-focus">Фильтр по исполнителю</a></h3><p>Показывайте весь спринт, задачи без исполнителя или задачи одного коллеги. Открывайте задачу по ключу или заголовку.</p></article>
+        <article id="feature-review-column" data-keywords="Review column"><h3><a href="#feature-review-column">Колонка проверки кода</a></h3><p>Просматривайте Code Review отдельно, даже если на доске Jira эти задачи входят в In Progress. Настройки исходной доски сохраняются.</p></article>
+        <article id="feature-jira-backlog-view" data-keywords="Jira backlog view"><h3><a href="#feature-jira-backlog-view">Бэклог Jira</a></h3><p>Ищите задачи выбранной Scrum-доски по ключу или тексту. Сочетайте фильтры по исполнителю, статусу, приоритету и проекту, затем сортируйте результаты.</p></article>
+        <article id="feature-cross-project-backlog" data-keywords="Cross-project backlog"><h3><a href="#feature-cross-project-backlog">Бэклог нескольких проектов</a></h3><p>Включайте завершённые задачи и работу за пределами текущего спринта. Ограничивайте общую доску префиксом одного проекта.</p></article>
+        <article id="feature-jira-workflow-transitions" data-keywords="Jira workflow transitions"><h3><a href="#feature-jira-workflow-transitions">Переходы между статусами Jira</a></h3><p>Меняйте статус из карточки задачи или перетаскиванием в нужную группу. VibeVizor показывает допустимые переходы и запрашивает подтверждение.</p></article>
+      </section>
+      <section id="notion"><h2>Notion</h2>
+        <article id="feature-notion-database-connection" data-keywords="Notion database connection"><h3><a href="#feature-notion-database-connection">Подключение базы Notion</a></h3><p>Укажите ссылку или ID базы и подходящий токен. Выберите источник данных и свойство Status или Select для группировки.</p></article>
+        <article id="feature-notion-board" data-keywords="Notion board"><h3><a href="#feature-notion-board">Доска Notion</a></h3><p>Подключите базу Notion, просматривайте задачи по статусам и открывайте исходные страницы из карточек задач.</p></article>
+        <article id="feature-notion-properties" data-keywords="Notion properties"><h3><a href="#feature-notion-properties">Свойства Notion</a></h3><p>Меняйте заголовок, статус, поддерживаемые текстовые свойства с форматированием и описание на панели задачи. Остальные блоки доступны на исходной странице.</p></article>
+        <article id="feature-new-notion-pages" data-keywords="New Notion pages"><h3><a href="#feature-new-notion-pages">Новые страницы Notion</a></h3><p>Создайте задачу с заголовком и статусом или используйте начальный статус базы. Для подключения нужно право добавлять содержимое.</p></article>
+        <article id="feature-notion-editing-and-creation" data-keywords="Notion editing and creation"><h3><a href="#feature-notion-editing-and-creation">Создание и редактирование в Notion</a></h3><p>Создавайте задачи онлайн и меняйте поддерживаемые заголовки, статусы, свойства и описания. Локальные черновики сохраняются при сбоях синхронизации и показывают конфликты.</p></article>
       </section>
       <section id="appearance-mac-setup"><h2>Оформление и настройки Mac</h2>
         <article id="feature-themes-and-colors" data-keywords="Themes and colors"><h3><a href="#feature-themes-and-colors">Темы и цвета</a></h3><p>Используйте системное оформление macOS или выберите светлую или тёмную тему. Возьмите за основу одну из пяти палитр и настройте цвета для каждой темы отдельно.</p></article>

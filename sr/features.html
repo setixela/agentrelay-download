@@ -38,9 +38,6 @@
       <div class="finder"><input type="search" placeholder="Pronađite funkciju" aria-label="Pronađite funkciju"><output aria-live="polite">139</output></div>
       <div class="contents">
         <a href="#workspaces">Radni prostori</a>
-        <a href="#jira-notion">Povezivanje zadataka</a>
-        <a href="#jira">Jira Cloud</a>
-        <a href="#notion">Notion</a>
         <a href="#canvas-layout">Radna površina i raspored</a>
         <a href="#cli-sessions">CLI sesije</a>
         <a href="#terminal-tools-messages">Terminalske alatke i poruke</a>
@@ -53,6 +50,9 @@
         <a href="#supervisor-planning">Planiranje u Supervisoru</a>
         <a href="#managed-work-approvals">Upravljani zadaci i odobrenja</a>
         <a href="#project-memory-access">Projektna memorija i pristup</a>
+        <a href="#jira-notion">Povezivanje zadataka</a>
+        <a href="#jira">Jira Cloud</a>
+        <a href="#notion">Notion</a>
         <a href="#appearance-mac-setup">Izgled i podešavanje na Macu</a></div>
     </aside>
     <div class="chapters"><p role="status" hidden>Nema rezultata. Pokušajte Git, terminal ili Jira.</p>
@@ -68,28 +68,6 @@
         <article id="feature-workspace-keys" data-keywords="Workspace keys"><h3><a href="#feature-workspace-keys">Prečice za radne prostore</a></h3><p>Napravite radni prostor sa ⇧⌘N. Izaberite jedan od prvih devet sa ⌥⌘1–9 ili pređite na susedni sa ⌥⌘[ i ⌥⌘].</p></article>
         <article id="feature-return-to-the-main-window" data-keywords="Return to the main window"><h3><a href="#feature-return-to-the-main-window">Povratak u glavni prozor</a></h3><p>Zatvorite izdvojeni prozor da vratite radni prostor na listu zajedno s karticama i aktivnim procesima.</p></article>
         <article id="feature-project-picker" data-keywords="Project picker"><h3><a href="#feature-project-picker">Izbor projekta</a></h3><p>Dodajte više fascikli, sortirajte ih po nazivu ili poslednjem korišćenju, pokrenite sesiju iz matične fascikle ili uklonite stavku sa liste uz očuvanje datoteka.</p></article>
-      </section>
-      <section id="jira-notion"><h2>Povezivanje zadataka</h2>
-        <article id="feature-connection-scope" data-keywords="Connection scope"><h3><a href="#feature-connection-scope">Opseg veze</a></h3><p>Podesite da panel Tickets prati aktivnu projektnu fasciklu ili vežite tablu za radni prostor. Jira i Notion čuvaju zasebne veze i nacrte.</p></article>
-        <article id="feature-local-ticket-cache" data-keywords="Local ticket cache"><h3><a href="#feature-local-ticket-cache">Lokalna kopija tiketa</a></h3><p>Čitajte prethodno učitane tikete kada servis nije dostupan. Promene statusa u Jira i novi Notion tiketi zahtevaju vezu.</p></article>
-        <article id="feature-tickets-for-managed-work" data-keywords="Tickets for managed work"><h3><a href="#feature-tickets-for-managed-work">Tiketi za upravljane zadatke</a></h3><p>Uvezite kontekst ili povežite postojeći tiket iz bilo kog servisa. Uz dozvolu, Supervisor kreira i Notion stranice. Kreiranje Jira tiketa nije podržano.</p></article>
-      </section>
-      <section id="jira"><h2>Jira Cloud</h2>
-        <article id="feature-jira-sign-in" data-keywords="Jira sign-in"><h3><a href="#feature-jira-sign-in">Prijava na Jira</a></h3><p>Prijavite se preko Atlassian MCP-a ili povežite instalirani TWG CLI na koji ste već prijavljeni. Sami birate Scrum tablu i sprint.</p></article>
-        <article id="feature-jira-board-selection" data-keywords="Jira board selection"><h3><a href="#feature-jira-board-selection">Izbor Jira table</a></h3><p>Povežite Jira Cloud sajt, sortirajte Scrum table i sprintove po nazivu ili poslednjem korišćenju i ručno izaberite sprint.</p></article>
-        <article id="feature-jira-sprint-view" data-keywords="Jira sprint view"><h3><a href="#feature-jira-sprint-view">Prikaz Jira sprinta</a></h3><p>Pregledajte grupisane tikete sprinta, otvorite njihove detalje i filtrirajte ih po zaduženoj osobi. Code Review može imati svoju grupu.</p></article>
-        <article id="feature-assignee-focus" data-keywords="Assignee focus"><h3><a href="#feature-assignee-focus">Filter po zaduženoj osobi</a></h3><p>Prikažite ceo sprint, tikete bez zadužene osobe ili tikete jednog člana tima. Otvorite tiket klikom na ključ ili naslov.</p></article>
-        <article id="feature-review-column" data-keywords="Review column"><h3><a href="#feature-review-column">Kolona za pregled koda</a></h3><p>Vidite Code Review tikete zasebno čak i ako ih tabla grupiše sa In Progress. Izvorna podešavanja Jira table ostaju ista.</p></article>
-        <article id="feature-jira-backlog-view" data-keywords="Jira backlog view"><h3><a href="#feature-jira-backlog-view">Prikaz Jira backloga</a></h3><p>Pretražite izabranu Scrum tablu po ključu ili tekstu, kombinujte filtere za zaduženu osobu, status, prioritet i projekat i sortirajte rezultate.</p></article>
-        <article id="feature-cross-project-backlog" data-keywords="Cross-project backlog"><h3><a href="#feature-cross-project-backlog">Backlog za više projekata</a></h3><p>Obuhvatite završene tikete i rad van trenutnog sprinta. Suzite zajedničku tablu na prefiks jednog projekta.</p></article>
-        <article id="feature-jira-workflow-transitions" data-keywords="Jira workflow transitions"><h3><a href="#feature-jira-workflow-transitions">Promene statusa u Jira</a></h3><p>Promenite status iz tiketa ili ga prevucite u drugu grupu. VibeVizor prikazuje dozvoljene prelaze i traži potvrdu.</p></article>
-      </section>
-      <section id="notion"><h2>Notion</h2>
-        <article id="feature-notion-database-connection" data-keywords="Notion database connection"><h3><a href="#feature-notion-database-connection">Povezivanje Notion baze</a></h3><p>Unesite link ili ID baze i podržani token. Izaberite izvor podataka i svojstvo Status ili Select po kome se tabla grupiše.</p></article>
-        <article id="feature-notion-board" data-keywords="Notion board"><h3><a href="#feature-notion-board">Notion tabla</a></h3><p>Povežite Notion bazu, pregledajte tikete grupisane po statusu i otvorite izvornu stranicu iz detalja tiketa.</p></article>
-        <article id="feature-notion-properties" data-keywords="Notion properties"><h3><a href="#feature-notion-properties">Notion svojstva</a></h3><p>U panelu tiketa promenite naslov, status, podržana svojstva sa formatiranim tekstom ili opis. Ostale blokove otvorite na izvornoj stranici.</p></article>
-        <article id="feature-new-notion-pages" data-keywords="New Notion pages"><h3><a href="#feature-new-notion-pages">Nove Notion stranice</a></h3><p>Napravite tiket sa naslovom i statusom ili prepustite bazi izbor početnog statusa. Vezi je potrebna dozvola za dodavanje sadržaja.</p></article>
-        <article id="feature-notion-editing-and-creation" data-keywords="Notion editing and creation"><h3><a href="#feature-notion-editing-and-creation">Uređivanje i kreiranje u Notionu</a></h3><p>Kreirajte tikete uz vezu i uređujte podržane naslove, statuse, svojstva i opise. Lokalni nacrti ostaju posle prekida sinhronizacije, a konflikti su označeni.</p></article>
       </section>
       <section id="canvas-layout"><h2>Radna površina i raspored</h2>
         <article id="feature-freeform-canvas" data-keywords="Freeform canvas"><h3><a href="#feature-freeform-canvas">Slobodan raspored</a></h3><p>Postavite terminale i editore na istu površinu i menjajte im veličinu. Sadržaj ostaje vidljiv dok ih pomerate.</p></article>
@@ -218,6 +196,28 @@
         <article id="feature-executor-track-record" data-keywords="Executor track record"><h3><a href="#feature-executor-track-record">Rezultati izvršilaca</a></h3><p>Kada se završi dovoljno faza, pogledajte rezultate nezavisnog pregleda za model u radnom prostoru. O izboru modela i dalje odlučujete vi.</p></article>
         <article id="feature-agent-feedback" data-keywords="Agent feedback"><h3><a href="#feature-agent-feedback">Povratne informacije agenata</a></h3><p>Nađite prijave upravljanih agenata o problemima sa alatkama, uputstvima ili okruženjem, uz njihovu ulogu, pružaoca usluge i model.</p></article>
         <article id="feature-memory-inspection" data-keywords="Memory inspection"><h3><a href="#feature-memory-inspection">Pregled memorije</a></h3><p>Saznajte zašto je pokušaj dobio određeni odlomak iz memorije i pregledajte dokaze na kojima se zasniva.</p></article>
+      </section>
+      <section id="jira-notion"><h2>Povezivanje zadataka</h2>
+        <article id="feature-connection-scope" data-keywords="Connection scope"><h3><a href="#feature-connection-scope">Opseg veze</a></h3><p>Podesite da panel Tickets prati aktivnu projektnu fasciklu ili vežite tablu za radni prostor. Jira i Notion čuvaju zasebne veze i nacrte.</p></article>
+        <article id="feature-local-ticket-cache" data-keywords="Local ticket cache"><h3><a href="#feature-local-ticket-cache">Lokalna kopija tiketa</a></h3><p>Čitajte prethodno učitane tikete kada servis nije dostupan. Promene statusa u Jira i novi Notion tiketi zahtevaju vezu.</p></article>
+        <article id="feature-tickets-for-managed-work" data-keywords="Tickets for managed work"><h3><a href="#feature-tickets-for-managed-work">Tiketi za upravljane zadatke</a></h3><p>Uvezite kontekst ili povežite postojeći tiket iz bilo kog servisa. Uz dozvolu, Supervisor kreira i Notion stranice. Kreiranje Jira tiketa nije podržano.</p></article>
+      </section>
+      <section id="jira"><h2>Jira Cloud</h2>
+        <article id="feature-jira-sign-in" data-keywords="Jira sign-in"><h3><a href="#feature-jira-sign-in">Prijava na Jira</a></h3><p>Prijavite se preko Atlassian MCP-a ili povežite instalirani TWG CLI na koji ste već prijavljeni. Sami birate Scrum tablu i sprint.</p></article>
+        <article id="feature-jira-board-selection" data-keywords="Jira board selection"><h3><a href="#feature-jira-board-selection">Izbor Jira table</a></h3><p>Povežite Jira Cloud sajt, sortirajte Scrum table i sprintove po nazivu ili poslednjem korišćenju i ručno izaberite sprint.</p></article>
+        <article id="feature-jira-sprint-view" data-keywords="Jira sprint view"><h3><a href="#feature-jira-sprint-view">Prikaz Jira sprinta</a></h3><p>Pregledajte grupisane tikete sprinta, otvorite njihove detalje i filtrirajte ih po zaduženoj osobi. Code Review može imati svoju grupu.</p></article>
+        <article id="feature-assignee-focus" data-keywords="Assignee focus"><h3><a href="#feature-assignee-focus">Filter po zaduženoj osobi</a></h3><p>Prikažite ceo sprint, tikete bez zadužene osobe ili tikete jednog člana tima. Otvorite tiket klikom na ključ ili naslov.</p></article>
+        <article id="feature-review-column" data-keywords="Review column"><h3><a href="#feature-review-column">Kolona za pregled koda</a></h3><p>Vidite Code Review tikete zasebno čak i ako ih tabla grupiše sa In Progress. Izvorna podešavanja Jira table ostaju ista.</p></article>
+        <article id="feature-jira-backlog-view" data-keywords="Jira backlog view"><h3><a href="#feature-jira-backlog-view">Prikaz Jira backloga</a></h3><p>Pretražite izabranu Scrum tablu po ključu ili tekstu, kombinujte filtere za zaduženu osobu, status, prioritet i projekat i sortirajte rezultate.</p></article>
+        <article id="feature-cross-project-backlog" data-keywords="Cross-project backlog"><h3><a href="#feature-cross-project-backlog">Backlog za više projekata</a></h3><p>Obuhvatite završene tikete i rad van trenutnog sprinta. Suzite zajedničku tablu na prefiks jednog projekta.</p></article>
+        <article id="feature-jira-workflow-transitions" data-keywords="Jira workflow transitions"><h3><a href="#feature-jira-workflow-transitions">Promene statusa u Jira</a></h3><p>Promenite status iz tiketa ili ga prevucite u drugu grupu. VibeVizor prikazuje dozvoljene prelaze i traži potvrdu.</p></article>
+      </section>
+      <section id="notion"><h2>Notion</h2>
+        <article id="feature-notion-database-connection" data-keywords="Notion database connection"><h3><a href="#feature-notion-database-connection">Povezivanje Notion baze</a></h3><p>Unesite link ili ID baze i podržani token. Izaberite izvor podataka i svojstvo Status ili Select po kome se tabla grupiše.</p></article>
+        <article id="feature-notion-board" data-keywords="Notion board"><h3><a href="#feature-notion-board">Notion tabla</a></h3><p>Povežite Notion bazu, pregledajte tikete grupisane po statusu i otvorite izvornu stranicu iz detalja tiketa.</p></article>
+        <article id="feature-notion-properties" data-keywords="Notion properties"><h3><a href="#feature-notion-properties">Notion svojstva</a></h3><p>U panelu tiketa promenite naslov, status, podržana svojstva sa formatiranim tekstom ili opis. Ostale blokove otvorite na izvornoj stranici.</p></article>
+        <article id="feature-new-notion-pages" data-keywords="New Notion pages"><h3><a href="#feature-new-notion-pages">Nove Notion stranice</a></h3><p>Napravite tiket sa naslovom i statusom ili prepustite bazi izbor početnog statusa. Vezi je potrebna dozvola za dodavanje sadržaja.</p></article>
+        <article id="feature-notion-editing-and-creation" data-keywords="Notion editing and creation"><h3><a href="#feature-notion-editing-and-creation">Uređivanje i kreiranje u Notionu</a></h3><p>Kreirajte tikete uz vezu i uređujte podržane naslove, statuse, svojstva i opise. Lokalni nacrti ostaju posle prekida sinhronizacije, a konflikti su označeni.</p></article>
       </section>
       <section id="appearance-mac-setup"><h2>Izgled i podešavanje na Macu</h2>
         <article id="feature-themes-and-colors" data-keywords="Themes and colors"><h3><a href="#feature-themes-and-colors">Teme i boje</a></h3><p>Pratite izgled macOS-a ili izaberite Light ili Dark. Počnite od jedne od pet paleta i prilagodite boje zasebno za svaki izgled.</p></article>
