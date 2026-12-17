@@ -4,16 +4,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>VibeVizor</title>
         <item>
-            <title>1.1.51</title>
-            <pubDate>Thu, 17 Dec 2026 22:06:00 +0100</pubDate>
-            <sparkle:version>76</sparkle:version>
-            <sparkle:shortVersionString>1.1.51</sparkle:shortVersionString>
+            <title>1.1.52</title>
+            <pubDate>Thu, 17 Dec 2026 23:15:23 +0100</pubDate>
+            <sparkle:version>77</sparkle:version>
+            <sparkle:shortVersionString>1.1.52</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/setixela/agentrelay-download/releases/download/v1.1.51/AgentRelay-macOS.zip" length="68926947" type="application/octet-stream" sparkle:edSignature="/KtalWAKavF02P6IWDsrk412EFdNQ3dcxDjqW+wpbz9+yZQ06lD+SHJQ+9IIO3/5ZPC1qs19Byq8Q1asJn0aAw=="></enclosure>
+            <enclosure url="https://github.com/setixela/agentrelay-download/releases/download/v1.1.52/AgentRelay-macOS.zip" length="69004749" type="application/octet-stream" sparkle:edSignature="C7L+dyIHmQAt79Bax9ZIZzY9lEuh2ZCXbtHZMGrJf3g8Nb9NenxHxSu19nQBWB0HaIJ3WpTbqIhPS4EDxNkMDw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: sFr0HXCLxnejLH3ehX0Hfxxhy4wvuNuHG+VfzdalK+uMiAJZym/llis1MAB7pSrRecLkeHyF9yi2JHd5zmXXCA==
+edSignature: j8e1CcWudMWYhGocJ0PYxxZ/II8MYJlBEWiv4RclXyxl23BRMy+dA7vDSXBufnTsi2SRyJgDsV1D3kxOHUtxCA==
 length: 1139
 -->
